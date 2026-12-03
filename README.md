@@ -113,20 +113,21 @@ pale `#a6cbff` to a more saturated `#78b4ff` so it stays a link next to the
 brighter body copy (1.43:1, 9.3:1 on the page). The weight and the
 hover/focus underline are the second cue. Don't drop either.
 
-**The homepage opens on a greeting** — one line above the first section
-(`.greeting`), a waving hand and a sentence. Deliberately small and close: it
-is a hello, not a headline, and it should cost the page a line rather than a
-band of empty space. The whole block is 41px; the first version was serif at
-the section-title step and ran to 106px, which is the sort of thing a greeting
-does not get to spend.
+**The homepage opens straight on About**, level with the top of the photo.
+For a while a greeting sat above it ("👋 Hi there! Welcome to my homepage."),
+and it was taken out in December 2026: it said nothing the name in the
+sidebar and the first sentence of About ("I am Lichen (Julian) Zhu…") do not
+already say, and none of eight peer homepages checked (Barron, Yueqian Lin,
+Tri Dao, Yang Song, Shunyu Yao, Tianyu Gao, Songyou Peng, Chris Donahue)
+opens with one. Don't add it back.
 
-It is a `<p>` and not a heading — the `<h1>` is the name in the sidebar and
-there is only ever one per page. It also takes over the `:first-child` slot
-from the About section, which is why `.greeting + .section` zeroes the top
-padding: without that, About's own padding lands on top of the greeting's
-margin and opens 76px nobody chose. The emoji is `aria-hidden` (the sentence
-carries the meaning) and names the system emoji faces, since emoji ignore the
-page's font stack.
+**The homepage is kept compact.** Sections are 56px apart and a heading sits
+20px above what it heads (`.section` padding 1.75rem, `.section-head` margin
+1.25rem); news items are 0.4rem apart at `--lh-normal`. It used to be 80px and
+32px, and at 1440×900 the first screen ran out halfway down the news. Now it
+holds About, all six news items and the Selected Publications heading. The
+layout's top padding (2.75rem) is shared by every page and is also the
+sidebar's sticky offset, so the rail starts and stays in exactly one place.
 
 **Band headings are mono caps at `--t-title` (17px) in `--ink`**, over a
 hairline — Education, Research Experience, Peer-Reviewed, and the homepage's

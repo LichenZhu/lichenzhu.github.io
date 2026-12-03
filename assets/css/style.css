@@ -438,14 +438,15 @@ html { scrollbar-color: var(--rule-2) transparent; scrollbar-width: thin; }
   grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
   gap: var(--col-gap);
   align-items: start;
-  padding: 4rem 0 2rem;
+  padding: 2.75rem 0 2rem;
 }
 
-.section { padding: 2.5rem 0; }
-.section:first-child,
-/* The greeting took over the first-child slot, so About was getting its full
-   top padding on top of the greeting's own margin — 76px of accidental gap. */
-.greeting + .section { padding-top: 0; }
+/* Homepage sections. 56px between one section and the next heading, 20px
+   from a heading to what it heads: closer to its own content than to the
+   section before, which is what makes a heading read as belonging. It was
+   80px and 32px, and the first screen ran out halfway down the news. */
+.section { padding: 1.75rem 0; }
+.section:first-child { padding-top: 0; }
 
 /* 5. Header / navigation ------------------------------------------------- */
 
@@ -568,7 +569,9 @@ html { scrollbar-color: var(--rule-2) transparent; scrollbar-width: thin; }
 
 /* 6. Sidebar ------------------------------------------------------------- */
 
-.sidebar { position: sticky; top: calc(var(--header-h) + 2.25rem); }
+/* Sticks exactly where it starts (the layout's top padding), so the rail
+   does not creep up the first few pixels of a scroll: it simply stays put. */
+.sidebar { position: sticky; top: calc(var(--header-h) + 2.75rem); }
 
 .sidebar-portrait {
   position: relative;
@@ -671,34 +674,11 @@ html { scrollbar-color: var(--rule-2) transparent; scrollbar-width: thin; }
    A mono index, the title, then a hairline that runs to the right edge.
    ------------------------------------------------------------------------ */
 
-/* One line above the first section on the homepage. Kept small and close: it
-   is a hello, not a headline, and it should cost the page a line rather than a
-   band of empty space. Sans rather than the display serif for the same reason
-   — at this size the serif reads formal, which is the opposite of the job. */
-
-.greeting {
-  display: flex;
-  align-items: baseline;
-  gap: .5rem;
-  font-size: var(--t-title);
-  font-weight: 500;
-  line-height: var(--lh-snug);
-  color: var(--ink);
-  margin: 0 0 1.15rem;
-}
-.greeting-wave {
-  font-size: 1.15em;
-  line-height: 1;
-  /* Emoji ignore the page's font stack; name the system faces so the wave is
-     the platform's own rather than whatever the body font falls back to. */
-  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
-}
-
 .section-head {
   display: flex;
   align-items: center;
   gap: .9rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1.25rem;
 }
 
 .section-title {
@@ -745,7 +725,7 @@ html { scrollbar-color: var(--rule-2) transparent; scrollbar-width: thin; }
   font-weight: 600;
   letter-spacing: var(--tr-head);
   color: var(--ink);
-  margin: 1.9rem 0 .75rem;
+  margin: 1.4rem 0 .6rem;
 }
 .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.75rem; }
 .tags-label + .tags { margin-top: 0; }
@@ -1159,9 +1139,9 @@ img.fig-mark { padding: 17% 34%; }
   display: grid;
   grid-template-columns: 84px minmax(0, 1fr);
   gap: 1.4rem;
-  padding: .62rem 0;
+  padding: .4rem 0;
   font-size: var(--t-small);
-  line-height: var(--lh-relaxed);
+  line-height: var(--lh-normal);
 }
 .news-list em { color: var(--ink); font-style: normal; font-weight: 500; }
 .news-list strong { color: var(--ink); font-weight: 600; }
@@ -1649,7 +1629,7 @@ img.fig-mark { padding: 17% 34%; }
 }
 
 @media (max-width: 840px) {
-  .layout { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 2.75rem; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 2rem; }
   .layout::before { display: none; }
 
   .sidebar {
@@ -1658,9 +1638,9 @@ img.fig-mark { padding: 17% 34%; }
     grid-template-columns: 152px minmax(0, 1fr);
     gap: 0 1.9rem;
     align-items: start;
-    padding-bottom: 2.75rem;
+    padding-bottom: 2rem;
     border-bottom: 1px solid var(--rule);
-    margin-bottom: 2.75rem;
+    margin-bottom: 2rem;
   }
   .sidebar-portrait { grid-row: span 3; margin-bottom: 0; max-width: 152px; }
   .sidebar-links {
@@ -1734,7 +1714,7 @@ img.fig-mark { padding: 17% 34%; }
   .entry { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 1.5rem .75rem; margin: 0 -.75rem; }
   .entry-figure img { aspect-ratio: 16 / 9; }
 
-  .news-list > li { grid-template-columns: minmax(0, 1fr); gap: .15rem; padding: .65rem 0; }
+  .news-list > li { grid-template-columns: minmax(0, 1fr); gap: .1rem; padding: .45rem 0; }
   /* One column now, so column 2 does not exist — without this the photo
      would open a phantom track and squeeze the text beside it. */
   .news-photo { grid-column: 1; }
