@@ -97,16 +97,21 @@
   --rule:      rgba(255, 255, 255, .07);
   --rule-2:    rgba(255, 255, 255, .14);
 
-  /* Text, brightest to dimmest */
+  /* Text, brightest to dimmest. Body copy sits close to the headings on
+     purpose: a page set mostly in mid-grey read as timid, so the hierarchy
+     is carried by size and weight, not by greying things out. --muted is
+     left for decoration (a bullet, a scrollbar) and not for words. */
   --ink:       #f3f5f8;   /* headings                 */
-  --body:      #a5adbb;   /* body copy                */
-  --muted:     #7b8493;   /* metadata, authors        */
+  --body:      #ccd3dd;   /* body copy, metadata      */
+  --muted:     #a2abb8;   /* bullets, scrollbar hover */
   --faint:     #575f6d;   /* decorative fills only — too low-contrast for text */
 
   /* One accent, one partner for gradients. Used sparingly. */
   --accent:     #4d9cff;
   --accent-2:   #7b6cff;
-  --accent-ink: #a6cbff;  /* accent text on dark      */
+  /* Accent text on dark. Saturated enough to stay a link next to the bright
+     body copy; the paler #a6cbff it replaced was almost the same lightness. */
+  --accent-ink: #78b4ff;
   --accent-dim: rgba(77, 156, 255, .13);
   --glow:       rgba(77, 156, 255, .30);
   /* The live lattice (assets/js/field.js): the colour a lit grain turns, the
@@ -145,9 +150,10 @@
   --fig-line:   rgba(9, 14, 24, .14);
 
   /* Three faces, three jobs, no overlap:
-       --sans     prose and UI
-       --display  the name, page titles, section titles, the unit signature
-       --mono     every piece of data — dates, venues, labels, counts
+       --sans     prose, UI, and the data: dates, years, venues, labels
+                  (tabular figures keep a column of dates aligned)
+       --display  the name, page titles, institution names, the unit signature
+       --mono     the band headings, set in caps, and BibTeX; nothing else
 
      The display face is a Garamond on purpose. Duke's own wordmark is set in
      Garamond LT 3, and EB Garamond is the Garamond in Duke's brand palette
@@ -211,13 +217,13 @@
     --rule-2:    rgba(9, 14, 24, .17);
 
     --ink:       #0a0c10;
-    --body:      #474e5c;
-    --muted:     #69717f;
+    --body:      #262b33;
+    --muted:     #4b5261;
     --faint:     #98a0ae;   /* decorative fills only, see above */
 
     /* Duke Blue carries the accent, but it cannot carry a link: #012169 next
-       to body grey is a 1.77:1 luminance step, so an unlined link in a
-       paragraph just reads as darker text — which is exactly what happened.
+       to the near-black body copy is barely a luminance step at all, so an
+       unlined link in a paragraph just reads as body text — which is exactly what happened.
        Links get the brighter blue of the same hue family instead. For scale:
        jonbarron.info uses #1772d0, yueqianlin.com #39c, both unlined. */
     --accent:     #012169;
@@ -340,15 +346,20 @@ html { scrollbar-color: var(--rule-2) transparent; scrollbar-width: thin; }
    set a keyboard user reaches first. Inside the banner the ring is white. */
 .site-header :focus-visible { outline-color: #ffffff; }
 
-/* Every piece of metadata on this site is set in mono. It is the one
-   consistent signal that separates data from prose. */
-.mono, .badge, .news-date, .tl-meta, .pub-hint,
-.section-title, .subsection-title, .group-title,
-.error-code, .honor-year, .tags-label,
-.stamp, .footer-meta, .tag, .news-photo figcaption {
+/* Mono is kept to the band headings, where mono caps give the page its
+   technical register, and to code. It used to dress every piece of metadata
+   as well (dates, years, badges, tags, the stamp, the CV date), and twenty
+   small grey mono labels made the page read as a terminal printout. Those
+   are now in the text face. */
+.mono, .section-title, .subsection-title, .group-title, .error-code {
   font-family: var(--mono);
   font-variant-numeric: tabular-nums lining-nums;
   font-feature-settings: "kern" 1;
+}
+/* Figures that stack in a column or sit against the right edge. Inter's
+   tabular figures do what the mono face was doing for them. */
+.news-date, .honor-year, .tl-meta, .edu-meta, .cv-date, .stamp {
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 .skip-link {
@@ -583,7 +594,7 @@ html { scrollbar-color: var(--rule-2) transparent; scrollbar-width: thin; }
 
 /* An <h1> on the homepage, a <p> on the inner pages — those lead with their
    own page title, and two h1s on one page is one too many. Hence the explicit
-   colour: a <p> would otherwise inherit body grey. */
+   colour: a <p> would otherwise inherit the body colour. */
 .sidebar-name {
   color: var(--ink);
   font-family: var(--display);
@@ -628,7 +639,10 @@ html { scrollbar-color: var(--rule-2) transparent; scrollbar-width: thin; }
   padding-top: 1.3rem;
   border-top: 1px solid var(--rule);
 }
-.sidebar-links a {
+/* The place sits in the same column as the links, icon over icon, so the
+   rail reads as one list: where, then how to reach. It is not a link, so it
+   has no hover. */
+.sidebar-links a, .sidebar-place {
   display: flex;
   align-items: center;
   gap: .65rem;
@@ -636,22 +650,18 @@ html { scrollbar-color: var(--rule-2) transparent; scrollbar-width: thin; }
   margin: 0 -.55rem;
   border-radius: var(--r-sm);
   font-size: var(--t-small);
-  color: var(--body);
+  color: var(--ink);
   transition: color .15s ease, background-color .15s ease;
 }
-.sidebar-links a:hover { color: var(--ink); background: var(--bg-2); }
-.sidebar-links svg { width: 15px; height: 15px; flex: none; color: var(--muted); transition: color .15s ease; }
+.sidebar-links a:hover { background: var(--bg-2); }
+.sidebar-links svg { width: 15px; height: 15px; flex: none; color: var(--body); transition: color .15s ease; }
 /* A CV with no date on it could be three years old. tridao.me prints
-   "CV (updated 01/2026)" next to the link for exactly this reason; here it is
-   the same mono voice the rest of the site's data uses, and tools/stamp.py
-   keeps it honest from the PDF's own git history. */
+   "CV (updated 01/2026)" next to the link for exactly this reason.
+   tools/stamp.py keeps it honest from the PDF's own git history. */
 .cv-date {
   margin-left: auto;
-  font-family: var(--mono);
-  font-size: var(--t-micro);
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--muted);
+  font-size: var(--t-fine);
+  color: var(--body);
 }
 .sidebar-links a:hover svg { color: var(--accent); }
 
@@ -713,7 +723,7 @@ html { scrollbar-color: var(--rule-2) transparent; scrollbar-width: thin; }
 
 .section-link {
   font-size: var(--t-fine);
-  color: var(--muted);
+  color: var(--body);
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
@@ -727,24 +737,23 @@ html { scrollbar-color: var(--rule-2) transparent; scrollbar-width: thin; }
 .prose p + p { margin-top: 1.05rem; }
 .prose strong { color: var(--ink); font-weight: 600; }
 
-/* Labelled tag group (research interests, hobbies) */
+/* Labelled tag group (research interests, hobbies). The label was 12px grey
+   mono caps; it is a small heading now, in ink, so it reads as a statement
+   rather than a form field. */
 .tags-label {
-  font-size: var(--t-label);
-  font-weight: 500;
-  letter-spacing: var(--tr-caps);
-  text-transform: uppercase;
-  color: var(--muted);
+  font-size: var(--t-small);
+  font-weight: 600;
+  letter-spacing: var(--tr-head);
+  color: var(--ink);
   margin: 1.9rem 0 .75rem;
 }
 .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.75rem; }
 .tags-label + .tags { margin-top: 0; }
 /* Matches .interests on the Experience page — these are the same component
    and were drifting: 12px muted here, 13px body there. Research interests are
-   substance, not metadata, so they take the body colour. The label above them
-   stays muted; it is a field label, and it should sit under what it labels. */
+   substance, not metadata, so they take the body colour. */
 .tag {
   font-size: var(--t-fine);
-  letter-spacing: .03em;
   color: var(--body);
   background: var(--bg-1);
   border: 1px solid var(--rule);
@@ -764,10 +773,11 @@ html { scrollbar-color: var(--rule-2) transparent; scrollbar-width: thin; }
    does. The section labels above still uppercase, because those are labels
    rather than names. */
 .badge {
-  font-size: var(--t-micro);
-  font-weight: 500;
-  letter-spacing: .04em;
-  padding: .26rem .52rem;
+  font-size: var(--t-label);
+  font-weight: 600;
+  letter-spacing: .01em;
+  line-height: var(--lh-normal);
+  padding: .12rem .52rem;
   border-radius: var(--r-sm);
   color: var(--accent-ink);
   background: var(--accent-dim);
@@ -775,7 +785,7 @@ html { scrollbar-color: var(--rule-2) transparent; scrollbar-width: thin; }
   white-space: nowrap;
 }
 .badge--muted {
-  color: var(--muted);
+  color: var(--body);
   background: var(--bg-2);
   border-color: var(--rule);
 }
@@ -891,7 +901,7 @@ html { scrollbar-color: var(--rule-2) transparent; scrollbar-width: thin; }
 
 .pub-venue {
   font-size: var(--t-fine);
-  color: var(--muted);
+  color: var(--body);
   line-height: var(--lh-normal);
   margin-bottom: .95rem;
 }
@@ -901,9 +911,8 @@ html { scrollbar-color: var(--rule-2) transparent; scrollbar-width: thin; }
   align-items: center;
   gap: .35rem;
   margin: auto 0 0;
-  font-size: var(--t-micro);
-  letter-spacing: var(--tr-caps);
-  text-transform: uppercase;
+  font-size: var(--t-fine);
+  font-weight: 600;
   /* The link colour, not muted grey. This is the only thing telling a reader
      the card opens at all, and on a touch screen the hover state never
      arrives to say so. */
@@ -921,7 +930,7 @@ html { scrollbar-color: var(--rule-2) transparent; scrollbar-width: thin; }
 
 .pub-authors {
   font-size: var(--t-fine);
-  color: var(--muted);
+  color: var(--body);
   line-height: var(--lh-normal);
   margin-bottom: .25rem;
 }
@@ -963,8 +972,6 @@ html { scrollbar-color: var(--rule-2) transparent; scrollbar-width: thin; }
    the panel is full width and the pills beside it do not get pushed around. */
 .bibtex[open] { flex-basis: 100%; }
 .bibtex > summary {
-  font-family: var(--mono);
-  font-size: var(--t-label);
   cursor: pointer;
   list-style: none;
   user-select: none;
@@ -988,10 +995,9 @@ html { scrollbar-color: var(--rule-2) transparent; scrollbar-width: thin; }
 }
 .bibtex-copy {
   position: absolute; top: .95rem; right: .6rem;
-  font: inherit; font-family: var(--mono); font-size: var(--t-micro);
-  letter-spacing: .06em; text-transform: uppercase;
-  padding: .22rem .5rem;
-  color: var(--muted);
+  font: inherit; font-size: var(--t-label); font-weight: 500;
+  padding: .18rem .55rem;
+  color: var(--body);
   background: var(--bg-1);
   border: 1px solid var(--rule-2);
   border-radius: var(--r-sm);
@@ -1066,7 +1072,7 @@ html { scrollbar-color: var(--rule-2) transparent; scrollbar-width: thin; }
   background: var(--bg-2);
   border: 1px solid var(--rule-2);
   border-radius: 50%;
-  color: var(--muted);
+  color: var(--body);
   cursor: pointer; line-height: 0;
   transition: color .15s ease, border-color .15s ease;
 }
@@ -1115,7 +1121,7 @@ img.fig-mark { padding: 17% 34%; }
 .entry-title a:hover { color: var(--accent-ink); }
 .entry-authors {
   font-size: var(--t-fine);
-  color: var(--muted);
+  color: var(--body);
   line-height: var(--lh-normal);
   margin-bottom: .25rem;
 }
@@ -1131,16 +1137,14 @@ img.fig-mark { padding: 17% 34%; }
    trailing every author list that carries an asterisk — a convention is
    stated once and then relied on. */
 .equal-note {
-  font-family: var(--mono);
-  font-size: var(--t-label);
-  letter-spacing: .04em;
-  color: var(--muted);
+  font-size: var(--t-fine);
+  color: var(--body);
   margin: -.6rem 0 2rem;
 }
 .equal-note sup { font-size: .8em; line-height: 0; }
 /* Inside the modal it sits under the authors it explains, because the
    page-level legend is behind the dialog and cannot be read from there. */
-.equal-note--inline { font-size: var(--t-micro); margin: -.1rem 0 .55rem; }
+.equal-note--inline { font-size: var(--t-label); margin: -.1rem 0 .55rem; }
 .entry-summary {
   font-size: var(--t-small);
   line-height: var(--lh-relaxed);
@@ -1166,12 +1170,11 @@ img.fig-mark { padding: 17% 34%; }
    which is the "get in touch has no link" bug in a new place. */
 .news-list a strong { color: inherit; }
 
+/* Same size as the sentence beside it, so the two share a baseline with no
+   nudging, and in ink at 500: the date column is what a reader runs down. */
 .news-date {
-  font-size: var(--t-label);
-  letter-spacing: .05em;
-  text-transform: uppercase;
-  color: var(--muted);
-  padding-top: .34rem;
+  font-weight: 500;
+  color: var(--ink);
   white-space: nowrap;
 }
 
@@ -1197,11 +1200,9 @@ img.fig-mark { padding: 17% 34%; }
   transition: border-color .2s ease;
 }
 .news-photo figcaption {
-  margin-top: .5rem;
-  font-size: var(--t-micro);
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--muted);
+  margin-top: .45rem;
+  font-size: var(--t-fine);
+  color: var(--body);
 }
 .news-list > li:hover .news-photo img { border-color: var(--rule-2); }
 
@@ -1230,7 +1231,7 @@ img.fig-mark { padding: 17% 34%; }
   padding: .42rem .95rem;
   font: inherit;
   font-size: var(--t-fine);
-  color: var(--muted);
+  color: var(--body);
   cursor: pointer;
   transition: color .16s ease, border-color .16s ease;
 }
@@ -1279,10 +1280,10 @@ img.fig-mark { padding: 17% 34%; }
 /* Institution names are set in the display serif, like the page title and the
    unit signature in the banner. Proper nouns of institutions get the
    institutional voice; the degree and the school beneath stay in the UI face.
-   Three steps, so the stack cannot read as one grey block:
-     name    serif 20px, --ink, 600
-     school  sans  13px, --muted, 400
-     degree  sans  14px, --body,  500   */
+   Three steps, so the stack cannot read as one block:
+     name    serif 20px, --ink,  600
+     school  sans  13px, --body, 400
+     degree  sans  14px, --ink,  500   */
 .edu-org {
   font-family: var(--display);
   font-size: var(--t-org);
@@ -1295,7 +1296,7 @@ img.fig-mark { padding: 17% 34%; }
 .edu-school {
   font-size: var(--t-fine);
   line-height: var(--lh-normal);
-  color: var(--muted);
+  color: var(--body);
   margin-bottom: .6rem;
 }
 
@@ -1303,7 +1304,7 @@ img.fig-mark { padding: 17% 34%; }
   font-size: var(--t-small);
   font-weight: 500;
   line-height: var(--lh-normal);
-  color: var(--body);
+  color: var(--ink);
   margin-bottom: 1rem;
 }
 
@@ -1319,10 +1320,8 @@ img.fig-mark { padding: 17% 34%; }
   margin: auto 0 0;
   padding-top: .9rem;
   border-top: 1px solid var(--rule);
-  font-family: var(--mono);
-  font-size: var(--t-label);
-  font-variant-numeric: tabular-nums lining-nums;
-  color: var(--muted);
+  font-size: var(--t-fine);
+  color: var(--body);
 }
 
 .timeline { border-left: 1px solid var(--rule); }
@@ -1387,37 +1386,54 @@ img.fig-mark { padding: 17% 34%; }
 .tl-meta {
   display: flex;
   gap: 1.4rem;
-  font-size: var(--t-label);
-  color: var(--muted);
+  font-size: var(--t-fine);
+  color: var(--body);
   white-space: nowrap;
 }
-.tl-role { font-size: var(--t-small); color: var(--body); margin: .22rem 0 0; }
+/* The role is what the entry is about, so it is in ink at 500; the
+   description under it is body copy. */
+.tl-role { font-size: var(--t-small); font-weight: 500; color: var(--ink); margin: .22rem 0 0; }
 /* The ongoing role, marked the same way the timeline marks it with a dot. */
 .tl-when--now { color: var(--accent-ink); }
 .tl-desc {
   font-size: var(--t-small);
   line-height: var(--lh-relaxed);
-  color: var(--muted);
+  color: var(--body);
   margin: .4rem 0 0;
   max-width: 66ch;
 }
 
-/* Six lines of text, so six lines of text. This was briefly a two-column
-   ledger — right-aligned mono figure column, a hairline per row, issuer on
-   its own line — and it was over-built: a data table for the least important
-   block on the page. Of five peer sites worth copying, four carry no awards
-   section at all (Barron, Peng, Donahue, Weng); the one that does keeps it as
-   plain one-line bullets. The weight belongs on the paper and in the news
-   feed, which is exactly where all five of them put it.
+/* Set the way the CV sets it: one line per entry, the year flush right, so
+   every year lands on the same right edge as the dates in the timeline above.
+   The weight sits on the institution, as it does in the sidebar (Duke
+   University, Xi'an Jiaotong-Liverpool University, HumanSys 2026), and the
+   whole line is in ink.
 
-   So if this block ever looks flat again, the fix is not here. It is that an
-   award is missing from `.news-list` or from its paper's badges. */
+   What this is not: a ledger. A version with a hairline per row, the issuer
+   on a second line and a mono figure column was tried and was over-built for
+   five lines. And if the block ever looks flat again, the fix is still not
+   here: it is that an award is missing from .news-list or from its paper's
+   badges. */
 .honors > li, .service > li {
   position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
   padding-left: 1.15rem;
   font-size: var(--t-small);
   line-height: var(--lh-normal);
+  color: var(--ink);
   margin-bottom: .55rem;
+}
+/* The text wraps inside its own box on a phone, and the year keeps to the
+   first line's right edge instead of dropping under it. */
+.honor-what { flex: 1; min-width: 0; }
+.honor-what strong { font-weight: 600; }
+.honor-year {
+  flex: none;
+  font-size: var(--t-fine);
+  color: var(--body);
+  white-space: nowrap;
 }
 .honors > li::before, .service > li::before {
   content: "";
@@ -1429,7 +1445,6 @@ img.fig-mark { padding: 17% 34%; }
 /* Reviewing is a role, not a distinction, so it does not get to spend the
    green. Same list, muted dot. */
 .service > li::before { background: var(--muted); }
-.honors .honor-year, .service .honor-year { color: var(--muted); font-size: var(--t-label); margin-left: .7rem; }
 /* Keeps the ink colour and says it is a link by underlining on hover: an
    accent would single this award out for being clickable, not for being won. */
 .honors a {
@@ -1465,7 +1480,7 @@ img.fig-mark { padding: 17% 34%; }
 .interests svg {
   width: 15px; height: 15px;
   flex: none;
-  color: var(--muted);
+  color: var(--body);
 }
 
 /* Gallery. Square tiles because the set mixes landscape and portrait and a
@@ -1531,7 +1546,7 @@ img.fig-mark { padding: 17% 34%; }
 .page-lede {
   font-size: var(--t-body);
   line-height: var(--lh-relaxed);
-  color: var(--muted);
+  color: var(--body);
   max-width: 58ch;
 }
 .group + .group { margin-top: 3.25rem; }
@@ -1575,7 +1590,7 @@ img.fig-mark { padding: 17% 34%; }
   letter-spacing: var(--tr-serif);
   margin-bottom: .8rem;
 }
-.error-text { color: var(--muted); margin-bottom: 1.8rem; }
+.error-text { color: var(--body); margin-bottom: 1.8rem; }
 
 /* 10d. Corner stamp ------------------------------------------------------
    Fixed bottom-right, showing when the page was last touched. The date is
@@ -1596,10 +1611,8 @@ img.fig-mark { padding: 17% 34%; }
   background: color-mix(in srgb, var(--bg) 78%, transparent);
   -webkit-backdrop-filter: saturate(1.4) blur(12px);
   backdrop-filter: saturate(1.4) blur(12px);
-  font-size: var(--t-micro);
-  letter-spacing: var(--tr-caps);
-  text-transform: uppercase;
-  color: var(--muted);
+  font-size: var(--t-label);
+  color: var(--body);
   pointer-events: none;
 }
 .stamp .dot {
@@ -1618,10 +1631,10 @@ img.fig-mark { padding: 17% 34%; }
   display: flex; flex-wrap: wrap; align-items: center;
   gap: .4rem 1.3rem; font-size: var(--t-fine);
 }
-.footer-links a { color: var(--muted); }
-.footer-links a:hover { color: var(--ink); }
+.footer-links a { color: var(--body); }
+.footer-links a:hover { color: var(--accent-ink); }
 .footer-name { color: var(--ink); font-weight: 600; letter-spacing: var(--tr-head); }
-.footer-meta { font-size: var(--t-label); color: var(--muted); }
+.footer-meta { font-size: var(--t-fine); color: var(--body); }
 
 /* 12. Responsive --------------------------------------------------------- */
 
@@ -1722,7 +1735,6 @@ img.fig-mark { padding: 17% 34%; }
   .entry-figure img { aspect-ratio: 16 / 9; }
 
   .news-list > li { grid-template-columns: minmax(0, 1fr); gap: .15rem; padding: .65rem 0; }
-  .news-date { padding-top: 0; }
   /* One column now, so column 2 does not exist — without this the photo
      would open a phantom track and squeeze the text beside it. */
   .news-photo { grid-column: 1; }

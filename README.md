@@ -41,6 +41,16 @@ nothing else. To retune either theme, edit token values — no rule below sectio
 of the stylesheet needs to change. There is no manual toggle; the site follows
 the reader's system setting.
 
+**Text is ink or body, and body is close to ink.** Body copy is `#262b33` on
+white (14.2:1) and `#ccd3dd` on the dark page (13.2:1). It used to be a
+mid-grey (`#474e5c`, and `#a5adbb` on dark) with a lighter `--muted` grey for
+every date, venue, author list and label, and a page set mostly in grey read
+as timid. Hierarchy now comes from size and weight: headings and names in
+`--ink` at 600, roles and dates in `--ink` at 500, everything else in
+`--body`. `--muted` still exists, darkened, but only for decoration (the
+Academic Service bullet, the scrollbar on hover); no text uses it. Don't
+reach for it to make something "secondary"; make it smaller instead.
+
 Three typefaces, three jobs, no overlap — all variable, all **self-hosted**
 from `assets/fonts/`, about 120 KB of latin subsets between them:
 
@@ -52,11 +62,15 @@ from `assets/fonts/`, about 120 KB of latin subsets between them:
   mark. A Garamond's x-height runs ~15% shorter than a grotesque at the same
   em, which is why `--t-display` / `--t-subhead` exist as separate steps.
 - **Sans** — Inter. Prose, UI, and every paper title.
-- **Mono** — JetBrains Mono, for everything that is *data*: venue badges, news
-  dates, timeline ranges, tags, the corner stamp. That
-  split is the main reason the page reads as technical rather than decorative,
-  so keep it — if you add a new piece of metadata, add its selector to the
-  `.mono` rule group in section 2.
+- **Mono** — JetBrains Mono, in two places only: the band headings (mono caps,
+  see below) and BibTeX. It used to set every piece of data as well: badges,
+  news dates, timeline ranges, honour years, tags, the CV date, the corner
+  stamp. Twenty small mono labels, most of them grey, made the page read like
+  a terminal printout, so in December 2026 they all moved to Inter. Where
+  figures have to line up (a column of dates, a year against the right edge)
+  they take Inter's tabular figures instead: the second rule group in
+  section 2 of the stylesheet. Don't bring mono back for a new piece of
+  metadata.
 
 The files are Google's own woff2 subsets with Google's own `unicode-range`
 values, served from this origin instead. Three reasons, in order of weight: a
@@ -84,7 +98,7 @@ plus `font-weight: 500`, and the underline appears only on `:hover` /
 `:focus-visible`.
 
 For that to work the colour has to be a *link* blue, not a dark navy. Duke Blue
-`#012169` is only a 1.77:1 luminance step from body grey, so an unlined link set
+`#012169` is only a small luminance step from the body colour, so an unlined link set
 in it just reads as slightly darker text — which is exactly what happened the
 first time. `--accent-ink` on the light theme is therefore `#0f62c9`: same hue
 family as the banner, 5.8:1 on white, and unmistakably a link. For scale,
@@ -92,9 +106,12 @@ jonbarron.info uses `#1772d0` unlined and yueqianlin.com uses `#39c`.
 
 Strict WCAG 1.4.1 wants 3:1 between link and surrounding text before colour may
 carry the distinction alone, and on this palette that is unreachable in either
-theme — body copy is mid-grey, and no blue clears 3:1 against it while still
-clearing 4.5:1 against the page. The weight and the hover/focus underline are
-the second cue. Don't drop either.
+theme: no blue clears 3:1 against the body colour while still clearing 4.5:1
+against the page. Since body copy went near-black the gap is 2.45:1 on light
+(it was 1.44:1 against the old grey), and on dark `--accent-ink` moved from the
+pale `#a6cbff` to a more saturated `#78b4ff` so it stays a link next to the
+brighter body copy (1.43:1, 9.3:1 on the page). The weight and the
+hover/focus underline are the second cue. Don't drop either.
 
 **The homepage opens on a greeting** — one line above the first section
 (`.greeting`), a waving hand and a sentence. Deliberately small and close: it
@@ -125,8 +142,9 @@ authority. Resist the two obvious "more technical" moves — an accent bar down
 the left, a `//` prefix — because accent already means *interactive* and
 *ongoing* here, and a third meaning dilutes all of them.
 
-Labels that are genuinely labels, like `RESEARCH INTERESTS` over the tag row,
-stay small and muted; a heading is not a label.
+The one label left, "Research Interests" over the tag row, is 14px semibold
+`--ink` in the text face. It was 12px grey mono caps, which read as a form
+field rather than a statement.
 
 Section headings on the homepage are the title followed by a hairline that runs
 to the right edge, with an optional link ("All news →") pinned to the far end.
@@ -134,9 +152,9 @@ Inner pages use a `.page-head` (large title + lede) instead, and `.group-title`
 for the bands within.
 
 **Education cards** carry three lines in three voices, so the stack cannot
-collapse into one grey block: the institution in the display serif
+collapse into one block: the institution in the display serif
 (`.edu-org`, 20px, `--ink`), its school in the UI face (`.edu-school`, 13px,
-`--muted`), and the degree below it (`.edu-degree`, 14px, `--body`, weight
+`--body`), and the degree below it (`.edu-degree`, 14px, `--ink`, weight
 500). Organisation names in the Experience timeline (`.tl-org`) use the same
 serif — proper nouns of institutions get the institutional voice, while paper
 titles stay in the UI face.
@@ -159,10 +177,20 @@ rather than a conference one, so it keeps its own token instead of following
 role, matching the accent dot the timeline already puts beside it. Don't spend
 any of the three on anything else here.
 
-**Honours & Awards stays a plain list, and that is deliberate.** It was once
-briefly a two-column ledger — a right-aligned mono figure column, a hairline
-per row, the issuer on its own line — because six bullets looked flat next to
-the card grids and timelines above them. That was the wrong read. Of five peer
+**Honours & Awards is set the way the CV sets it**: one line per award, all
+in ink, the year flush right. The year lands on the same right edge as the
+dates in the timeline above, so the page has one column of dates, not two.
+The bold goes on the institution (Duke University, Xi'an Jiaotong-Liverpool
+University, HumanSys 2026), the same rule as the sidebar, where Duke
+University is bold and the role is not. Each line is
+`<span class="honor-what">` for the text and `<span class="honor-year">` for
+the year; the wrapper is what lets the year hold the first line's right edge
+when the text wraps on a phone. Academic Service uses the same markup.
+
+It is still a list and not a ledger. A version with a hairline per row, the
+issuer on its own line and a mono figure column was tried once, because six
+bullets looked flat next to the card grids and timelines above them, and it
+was over-built. Of five peer
 sites worth copying, four carry no awards section at all: Jon Barron puts them
 as bold parentheticals on the papers, Songyou Peng and Chris Donahue put them
 in the news feed, Lilian Weng has none. The one that does keep a section,
@@ -359,21 +387,28 @@ the nav list are the two that will bite you. A quick check after editing:
 grep -c 'sidebar-links' index.html publications.html news.html experience.html
 ```
 
-The homepage is deliberately the fullest page: about, the four selected
-publication cards, and the five most recent news items, each with a link
-through to the page that holds the rest. When you add a news item, put it on
-`news.html` and mirror it into the homepage's `NEWS` section if it belongs in
-the recent five.
+The homepage is deliberately the fullest page: about, the six most recent
+news items, and the four selected publication cards, each with a link through
+to the page that holds the rest. News comes before the cards because it is the
+part that changes: a returning visitor meets what is new first. When you add a
+news item, put it on `news.html` and mirror it into the homepage's `NEWS`
+section if it belongs in the recent six.
+
+**News is for milestones**: acceptances, awards, roles, things that happened.
+A paper going up on arXiv is not news here; "X is on arXiv" and "Preprint
+released" items were taken out, and the paper's own entry on
+`publications.html` is where a preprint lives.
 
 ## How the homepage is laid out
 
 Two columns inside `<div class="layout">`:
 
-- **`<aside class="sidebar">`** — photo, name, affiliation, contact links, CV
-  button. It is `position: sticky`, so it stays put while the right column
+- **`<aside class="sidebar">`** — photo, name, affiliation, then one list: the
+  location (Durham, NC, a plain row with a pin icon, not a link), contact
+  links, and the CV. It is `position: sticky`, so it stays put while the right column
   scrolls. Below 820px it becomes a normal block above the content; below 720px
   it goes fully single-column.
-- **`<main>`** — About, Selected Publications, Recent News. The inner pages use
+- **`<main>`** — About, Recent News, Selected Publications. The inner pages use
   the same two-column layout, with a `.page-head` in place of numbered sections.
 
 Everything personal lives in the sidebar or the footer, so the scrolling column
@@ -387,11 +422,11 @@ contain a boxed `TO ADD A ...` note with the exact block to copy.
 | What | Where |
 | --- | --- |
 | Name, affiliation, photo | `index.html` → `SIDEBAR` |
-| Email / GitHub / LinkedIn / Scholar / CV links | `index.html` → `<div class="sidebar-links">` and the footer |
+| Location / Email / GitHub / LinkedIn / Scholar / CV links | `index.html` → `<div class="sidebar-links">` (location is the `.sidebar-place` row) and the footer |
 | Biography | `index.html` → `ABOUT` |
 | Research interest tags | `index.html` → `<ul class="tags">` |
 | Selected publications (cards) | `index.html` → `SELECTED PUBLICATIONS` |
-| Recent news (5 on the homepage) | `index.html` → `NEWS`, add a `<li>` at the top |
+| Recent news (6 on the homepage) | `index.html` → `NEWS`, add a `<li>` at the top |
 | Hobbies / personal voice | `experience.html` → `OUTSIDE THE LAB` |
 | Institution logos | `assets/images/logos/`, shown in `experience.html` |
 | Education entries | `experience.html` → `EDUCATION CARDS` |
@@ -422,7 +457,7 @@ modal, everything on the page at once.
 - **Your name in an author list** goes in `<span class="author-me">L. Zhu</span>`
   so it renders darker and bolder than the co-authors.
 - **Badges** come in three flavours: `badge` (accent, for accepted venues),
-  `badge badge--muted` (grey, for preprints and arXiv), and
+  `badge badge--muted` (neutral, for preprints and arXiv), and
   `badge badge--award` (green, for Oral, Spotlight, Best Paper).
 
   **They are not uppercased.** They used to be, and it overrode how each thing
@@ -486,8 +521,8 @@ modal, everything on the page at once.
   `news-photo--pair` to the figure and a second `<img>`. Because they are
   already height-normalised, a 3:4 portrait and a 4:3 landscape line up along
   both edges without either being cropped; the modifier only puts them in a row
-  and lets them wrap on a phone. The `<figcaption>` is a place, set in
-  mono like every other piece of data. Run new photos through
+  and lets them wrap on a phone. The `<figcaption>` is a place, in the
+  text face at 13px. Run new photos through
   `assets/images/life/` at ≤900px on the long edge, quality 82, **and strip the
   EXIF** — phone photos carry GPS coordinates.
 - **Teaser figures** live in `assets/images/publications/` and come in two
