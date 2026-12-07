@@ -384,41 +384,6 @@
       "selected": false
     },
     {
-      "id": "whom-to-answer",
-      "group": "preprint",
-      "badges": [
-        {
-          "text": "Under Review",
-          "kind": "muted"
-        }
-      ],
-      "title": "Not Every Question Is Yours: Learning Whom to Answer in Multi-Party Dialogue",
-      "authors": [
-        {
-          "name": "L. Zhu",
-          "me": true
-        },
-        {
-          "name": "Y. Lin"
-        },
-        {
-          "name": "Y. Wang"
-        },
-        {
-          "name": "H. Li"
-        },
-        {
-          "name": "Y. Chen"
-        }
-      ],
-      "venue": {
-        "name": "Under review",
-        "detail": "2026"
-      },
-      "links": [],
-      "selected": false
-    },
-    {
       "id": "stylevar",
       "group": "preprint",
       "badges": [
