@@ -244,9 +244,9 @@ The lockup is two marks in one file, so it carries two destinations:
 two absolutely positioned hotspots over the single image, split at 28% — the
 dividing rect sits at x = 136.53 of a 488.54 viewBox — rather than two cropped
 images, which would leave a fractional-pixel seam between the halves. The
-`<img>` is decorative (`alt=""`) because the two links carry the names. A
-hairline appears under whichever half you are on; without it the mark looks
-like one target. The banner no longer links home — `About` already does, and a
+`<img>` is decorative (`alt=""`) because the two links carry the names. There is
+no hairline on hover (the owner asked for none); a hairline marks the half that
+has keyboard focus. The banner no longer links home — `About` already does, and a
 Duke lockup that lands on a personal homepage was the wrong promise anyway.
 
 `--duke` is Duke Blue, `#012169`. It is far too dark to carry an

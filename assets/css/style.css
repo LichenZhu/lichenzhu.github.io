@@ -498,9 +498,9 @@ html { scrollbar-color: var(--rule-2) transparent; scrollbar-width: thin; }
 /* The two halves of the lockup, two destinations. The rect that divides the
    artwork sits at x = 136.53 of a 488.54 viewBox, so the boundary is 28%
    across; the hotspots run the full height of the brand, padding included, so
-   there is no dead strip above or below the mark. The hairline is the only
-   affordance that says the mark is two targets, not one — without it you
-   would have to discover the split by moving the cursor across it. */
+   there is no dead strip above or below the mark. No hairline on hover: the
+   owner asked for the lockup to stay clean under the mouse. The pointer
+   cursor is the hover cue; keyboard focus still draws the hairline. */
 .brand-hit {
   position: absolute;
   top: 0;
@@ -523,7 +523,6 @@ html { scrollbar-color: var(--rule-2) transparent; scrollbar-width: thin; }
   opacity: 0;
   transition: opacity .15s ease;
 }
-.brand-hit:hover::after,
 .brand-hit:focus-visible::after { opacity: 1; }
 
 .nav-list { display: flex; align-items: center; gap: 1.75rem; }
