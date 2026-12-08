@@ -39,8 +39,8 @@
       href="assets/fonts/eb-garamond-latin.woff2">
 <link rel="stylesheet" href="assets/css/style.css">
 
-<!-- Marks the document as scripted before first paint, so the publication
-     cards render collapsed and the reveal animation has something to reveal. -->
+<!-- Marks the document as scripted before first paint, so the reveal
+     animation has something to reveal. -->
 <script>document.documentElement.className += ' js';</script>
 </head>
 
@@ -269,10 +269,14 @@
     <li>
       <article class="entry">
         <figure class="entry-figure">
-          <img src="assets/images/publications/memory-compression.webp"
-               alt="Figure from the paper: a user tells an assistant facts over several days, the assistant compresses its
+          <a class="figure-link" href="assets/images/publications/memory-compression-lg.webp">
+            <img src="assets/images/publications/memory-compression.webp"
+                 srcset="assets/images/publications/memory-compression.webp 480w, assets/images/publications/memory-compression-lg.webp 1600w"
+                 sizes="(max-width: 720px) 92vw, 216px"
+                 alt="Figure from the paper: a user tells an assistant facts over several days, the assistant compresses its
 conversation memory, and days later either recalls the penicillin allergy or asks the user to state it again"
-               loading="lazy" width="1600" height="573">
+                 loading="lazy" width="1600" height="573">
+          </a>
         </figure>
         <div class="entry-body">
           <p class="badges"><span class="badge">HumanSys 2026</span><span class="badge badge--award">Best Paper Award</span></p>
@@ -311,10 +315,14 @@ conversation memory, and days later either recalls the penicillin allergy or ask
     <li>
       <article class="entry">
         <figure class="entry-figure">
-          <img src="assets/images/publications/streaming-absent-answer.webp"
-               alt="Figure from the paper: a viewer asks which symbol of the festival the video introduces, none of the three
+          <a class="figure-link" href="assets/images/publications/streaming-absent-answer-lg.webp">
+            <img src="assets/images/publications/streaming-absent-answer.webp"
+                 srcset="assets/images/publications/streaming-absent-answer.webp 480w, assets/images/publications/streaming-absent-answer-lg.webp 1500w"
+                 sizes="(max-width: 720px) 92vw, 216px"
+                 alt="Figure from the paper: a viewer asks which symbol of the festival the video introduces, none of the three
 options is correct, and one model answers “B. Moose” while a reliable one answers “None of the above”"
-               loading="lazy" width="1500" height="793">
+                 loading="lazy" width="1500" height="793">
+          </a>
         </figure>
         <div class="entry-body">
           <p class="badges"><span class="badge">EMNLP 2026</span></p>
@@ -352,11 +360,15 @@ options is correct, and one model answers “B. Moose” while a reliable one an
     <li>
       <article class="entry">
         <figure class="entry-figure">
-          <img src="assets/images/publications/keyframe-sampling.webp"
-               alt="Figure from the paper: for two video questions, the frames scored most semantically relevant differ from the
+          <a class="figure-link" href="assets/images/publications/keyframe-sampling-lg.webp">
+            <img src="assets/images/publications/keyframe-sampling.webp"
+                 srcset="assets/images/publications/keyframe-sampling.webp 480w, assets/images/publications/keyframe-sampling-lg.webp 1500w"
+                 sizes="(max-width: 720px) 92vw, 216px"
+                 alt="Figure from the paper: for two video questions, the frames scored most semantically relevant differ from the
 frames scored most evidential, with the evidence curve peaking inside the segment that actually answers the
 question"
-               loading="lazy" width="1500" height="590">
+                 loading="lazy" width="1500" height="590">
+          </a>
         </figure>
         <div class="entry-body">
           <p class="badges"><span class="badge">WACV 2027</span></p>
@@ -393,10 +405,14 @@ question"
     <li>
       <article class="entry">
         <figure class="entry-figure">
-          <img src="assets/images/publications/frame-phase.webp"
-               alt="Figure from the paper: the same eight-frame budget read at two grid phases returns a wrong answer at one phase
+          <a class="figure-link" href="assets/images/publications/frame-phase-lg.webp">
+            <img src="assets/images/publications/frame-phase.webp"
+                 srcset="assets/images/publications/frame-phase.webp 480w, assets/images/publications/frame-phase-lg.webp 1500w"
+                 sizes="(max-width: 720px) 92vw, 216px"
+                 alt="Figure from the paper: the same eight-frame budget read at two grid phases returns a wrong answer at one phase
 and the correct answer at the other"
-               loading="lazy" width="1500" height="634">
+                 loading="lazy" width="1500" height="634">
+          </a>
         </figure>
         <div class="entry-body">
           <p class="badges"><span class="badge badge--muted">arXiv</span></p>
@@ -466,7 +482,7 @@ and the correct answer at the other"
 
 <!-- ═══════════════════════════════════════════════════════════════════════
      STRUCTURED DATA — the Person, plus one ScholarlyArticle per selected
-     paper. Mirror any change you make to the publication cards above.
+     paper. Mirror any change you make to the selected publications above.
      ═══════════════════════════════════════════════════════════════════════ -->
 <script type="application/ld+json">
 {

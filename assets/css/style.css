@@ -839,8 +839,8 @@ html { scrollbar-color: var(--rule-2) transparent; scrollbar-width: thin; }
 }
 .bibtex-copy:hover { color: var(--ink); border-color: var(--accent); }
 
-/* Close button of the photo viewer on experience.html. */
-.photo-modal-close {
+/* Close button of the image viewer (main.js builds the dialog). */
+.viewer-close {
   position: absolute; top: .8rem; right: .8rem;
   width: 30px; height: 30px;
   display: grid; place-items: center;
@@ -851,8 +851,8 @@ html { scrollbar-color: var(--rule-2) transparent; scrollbar-width: thin; }
   cursor: pointer; line-height: 0;
   transition: color .15s ease, border-color .15s ease;
 }
-.photo-modal-close:hover { color: var(--ink); border-color: var(--accent); }
-.photo-modal-close svg { width: 13px; height: 13px; }
+.viewer-close:hover { color: var(--ink); border-color: var(--accent); }
+.viewer-close svg { width: 13px; height: 13px; }
 
 /* 8b. Entry list — publications.html and the homepage ---------------------
    One row per paper, figure left and text right. The homepage used to show
@@ -896,6 +896,10 @@ html { scrollbar-color: var(--rule-2) transparent; scrollbar-width: thin; }
 img.fig-mark { padding: 17% 34%; }
 
 .entry-figure { margin: 0; }
+/* The figure is a link to its full export, opened in the viewer. */
+.figure-link { display: block; border-radius: var(--r-md); cursor: zoom-in; }
+.figure-link img { transition: border-color .16s ease; }
+.figure-link:hover img { border-color: var(--rule-2); }
 .entry-figure img {
   width: 100%; aspect-ratio: 16 / 10; object-fit: contain;
   padding: 5%;
@@ -1302,9 +1306,9 @@ img.fig-mark { padding: 17% 34%; }
   .gallery a:hover img { transform: scale(1.05); border-color: var(--rule-2); }
 }
 
-/* Photo viewer. A <dialog>, so focus trap, Escape and scroll lock come with
-   it; the image is the content. */
-.photo-modal {
+/* Image viewer for the gallery and the paper figures. A <dialog>, so focus
+   trap, Escape and scroll lock come with it; the image is the content. */
+.viewer {
   padding: 0;
   border: 0;
   background: transparent;
@@ -1312,8 +1316,8 @@ img.fig-mark { padding: 17% 34%; }
   max-height: 92vh;
   overflow: visible;
 }
-.photo-modal::backdrop { background: rgba(3, 5, 9, .82); backdrop-filter: blur(3px); }
-.photo-modal img {
+.viewer::backdrop { background: rgba(3, 5, 9, .82); backdrop-filter: blur(3px); }
+.viewer img {
   display: block;
   max-width: 100%;
   max-height: 92vh;
@@ -1321,7 +1325,13 @@ img.fig-mark { padding: 17% 34%; }
   border-radius: var(--r-md);
   box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .9);
 }
-.photo-modal .photo-modal-close { top: .7rem; right: .7rem; }
+.viewer .viewer-close { top: .7rem; right: .7rem; }
+/* Paper figures are drawn for a white page, transparent in places, so they
+   sit on the same plate they have in the list. */
+.viewer--figure img {
+  background: var(--fig-bg);
+  padding: clamp(.75rem, 2.5vw, 1.75rem);
+}
 
 /* 10b. Publications page ------------------------------------------------- */
 
@@ -1568,7 +1578,7 @@ img.fig-mark { padding: 17% 34%; }
 
 @media print {
   .site-header, .nav-toggle, .news-toggle, .skip-link,
-  .photo-modal, .backdrop, .stamp,
+  .viewer, .backdrop, .stamp,
   .gallery { display: none !important; }
   .layout::before { display: none !important; }
   body { font-size: 11pt; color: #000; background: #fff; }

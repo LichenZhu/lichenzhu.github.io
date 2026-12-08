@@ -1,7 +1,7 @@
 /* Lichen Zhu — homepage behaviour.
 
    Progressive enhancement only. Nothing here is required to read the page:
-   the publication detail blocks render inline without it, and the reveal
+   images open as plain files without it, and the reveal
    animation is gated behind the `js` class set in <head> so no element can
    ever be stranded at opacity 0. */
 (function () {
@@ -45,46 +45,59 @@
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
-  /* --- Photo viewer -----------------------------------------------------
-     Each tile is already a link to the full image, so with scripting off the
-     gallery still works — a click just navigates to the file. Here the click
-     is intercepted and a <dialog> takes over, which brings the focus trap,
-     Escape and scroll lock with it.
+  /* --- Image viewer ---------------------------------------------------
+     Gallery tiles and paper figures are links to the full image, so with
+     scripting off a click simply opens the file. Here the click is caught
+     and the image opens in a <dialog>, which brings the focus trap, Escape
+     and scroll lock with it. The dialog is built on first use rather than
+     written into every page. A figure gets a white plate behind it, because
+     the exports are drawn for paper and would vanish on the dark theme.
      -------------------------------------------------------------------- */
-  var photoModal = document.getElementById('photo-modal');
-  var photoImg = document.getElementById('photo-modal-img');
+  var viewer = null;
+  var viewerImg = null;
+  var lastTile = null;
 
-  if (photoModal && photoImg && typeof photoModal.showModal === 'function') {
-    var lastTile = null;
+  var buildViewer = function () {
+    if (viewer) { return true; }
+    var d = document.createElement('dialog');
+    if (typeof d.showModal !== 'function') { return false; }
+    d.className = 'viewer';
+    d.innerHTML =
+      '<button class="viewer-close" type="button" aria-label="Close">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+      'stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>' +
+      '</button><img alt="">';
+    document.body.appendChild(d);
+    viewer = d;
+    viewerImg = d.querySelector('img');
 
-    document.addEventListener('click', function (e) {
-      var link = e.target.closest('.gallery a');
-      if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) { return; }
-      e.preventDefault();
-
-      var thumb = link.querySelector('img');
-      lastTile = link;
-      photoImg.src = link.getAttribute('href');
-      photoImg.alt = thumb ? thumb.alt : '';
-      // Name the dialog after the photograph rather than leaving the generic
-      // label the markup ships with.
-      photoModal.setAttribute('aria-label', photoImg.alt || 'Photograph');
-      photoModal.showModal();
-    });
-
-    photoModal.addEventListener('click', function (e) {
+    viewer.addEventListener('click', function (e) {
       // The dialog box is the image; anything else is the backdrop.
-      if (e.target.closest('.photo-modal-close') || e.target === photoModal) {
-        photoModal.close();
-      }
+      if (e.target.closest('.viewer-close') || e.target === viewer) { viewer.close(); }
     });
-
-    photoModal.addEventListener('close', function () {
+    viewer.addEventListener('close', function () {
       // Drop the full-size image so it is not held in memory between views.
-      photoImg.removeAttribute('src');
+      viewerImg.removeAttribute('src');
       if (lastTile) { lastTile.focus(); lastTile = null; }
     });
-  }
+    return true;
+  };
+
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('.gallery a, a.figure-link');
+    if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) { return; }
+    if (!buildViewer()) { return; }
+    e.preventDefault();
+
+    var thumb = link.querySelector('img');
+    lastTile = link;
+    viewer.classList.toggle('viewer--figure', link.classList.contains('figure-link'));
+    viewerImg.src = link.getAttribute('href');
+    viewerImg.alt = thumb ? thumb.alt : '';
+    // Name the dialog after what it shows.
+    viewer.setAttribute('aria-label', viewerImg.alt || 'Image');
+    viewer.showModal();
+  });
 
   /* --- BibTeX copy button -----------------------------------------------
      The <details> already opens, closes and takes keyboard focus on its own;

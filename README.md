@@ -4,7 +4,7 @@ Personal academic homepage. Plain static HTML, CSS, and a small amount of
 vanilla JavaScript — no build step, no dependencies, no framework.
 
 ```
-index.html                  homepage — about, selected publications, recent news
+index.html                  homepage — about, recent news, selected publications
 publications.html           full publication list
 news.html                   full news archive, grouped by year
 experience.html             education, experience, honours
@@ -13,13 +13,19 @@ robots.txt                  crawler rules; blocks the named AI training bots
 sitemap.xml                 two URLs; bump <lastmod> when you publish changes
 assets/
   css/style.css             all styling (one file, sectioned + commented)
-  js/main.js                mobile nav, photo viewer, BibTeX copy, news toggle, scroll-spy
+  js/main.js                mobile nav, image viewer, BibTeX copy, news toggle, scroll-spy
   js/field.js               the live lattice, switched off: kept, loaded by no page
   images/logos/             Duke / XJTLU / Liverpool marks
   images/profile/           profile photo
-  images/publications/      teaser figures
+  images/publications/      paper figures: <name>.webp (480px list copy) + <name>-lg.webp
   files/Lichen_Zhu_CV.pdf   CV
   favicon.svg
+data/publications.json      every paper, once; tools/build_pubs.py writes it into the pages
+tools/
+  build_pubs.py             publications.json -> publications.html + the homepage list
+  check.py                  consistency checks; run before every commit
+  stamp.py                  dates each page's corner stamp and the sitemap from git
+  thumbs.py                 480px list copies of the paper figures (needs Pillow)
 .nojekyll                   serve files verbatim, skip Jekyll processing
 ```
 
@@ -481,9 +487,8 @@ Phase, set by `selected` and `selected_order` in `data/publications.json`.
   be something this site guessed. Add the rest when the proceedings appear.
 - **Missing links are fine.** Delete any `Paper` / `Code` / `Project` / `Demo`
   pill you don't have; the row is a flex container, so nothing else moves.
-- **No teaser image?** On a card, delete the whole `<div class="pub-thumb">`. In
-  a `publications.html` entry, add `entry--notease` to the `<article>` and delete
-  the `<figure>`.
+- **No teaser image?** Leave `figure` out of the paper in
+  `data/publications.json`; the generator gives the row `entry--notease`.
 - **Older news** is hidden behind the "Show earlier news" button: give the `<li>`
   `class="news-more"` and the `hidden` attribute.
 - **Outside the Lab** runs full width: prose, then the `.interests` row, then
@@ -522,9 +527,17 @@ Phase, set by `selected` and `selected_order` in `data/publications.json`.
   `assets/images/life/` at ≤900px on the long edge, quality 82, **and strip the
   EXIF** — phone photos carry GPS coordinates.
 - **Teaser figures** live in `assets/images/publications/` and come in two
-  kinds. Real figures exported from the papers are `.webp` at ~1500px on the
-  long edge, quality 90 — WebP because these are dense diagrams whose text has
-  to stay sharp, and a PNG of the same figure runs six times larger. The rest
+  kinds. Real figures exported from the papers are `<name>-lg.webp` at ~1500px
+  on the long edge, quality 90 — WebP because these are dense diagrams whose
+  text has to stay sharp, and a PNG of the same figure runs six times larger.
+  **The lists load a 480px copy, `<name>.webp`**, made by `tools/thumbs.py`:
+  a figure is drawn 184 to 216px wide there, and the full exports cost about
+  100 KB each, so the homepage alone was fetching ~390 KB of figures to show
+  them as thumbnails (now ~70 KB). `srcset` hands a phone, where the figure is
+  nearly full width, the full export instead. **Clicking a figure opens the
+  full export** in the same viewer as the gallery photos (`main.js` builds one
+  `<dialog class="viewer">` on first use; with scripting off the link just
+  opens the file). The rest
   are 16:10 SVGs drawn for this site, sharing a palette declared inline in each
   file: `#8892a0` for structure, `#3d8bf0` for the highlighted path, `#d98b6a`
   for the failure case.

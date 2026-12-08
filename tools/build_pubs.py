@@ -34,7 +34,9 @@ university mark rather than a teaser.
     venue         {name, detail} — rendered as <em>name</em>, detail
     summary       one or two sentences for the list; optional, for a
                   manuscript with nothing public to summarise yet
-    figure        {src, alt, w, h, cls}
+    figure        {src, alt, w, h, cls}; src is the 480px list copy and
+                  <name>-lg.webp beside it the full export (w x h), opened on
+                  click; tools/thumbs.py makes the first from the second
     links         [{label, href}]
     bibtex        verbatim from arxiv.org/bibtex/<id>, or absent
     selected      whether it also appears on the homepage; the homepage order
@@ -109,13 +111,33 @@ def badges_html(p, indent):
     return f'{indent}<p class="badges">{inner}</p>'
 
 
+THUMB_W = 480   # tools/thumbs.py writes the list copies at this width
+# The list draws a figure 184 to 216px wide on a desktop and close to the full
+# width of a phone, so a desktop at 2x takes the 480px copy and a phone the
+# full export.
+SIZES = '(max-width: 720px) 92vw, 216px'
+
+
 def figure_html(p, indent):
+    """The list figure. A paper figure is a link to its full export, which
+    main.js opens in a viewer; a university mark standing in for a figure is
+    a plain image, because there is nothing more to see by enlarging it."""
     f = p['figure']
-    cls = f'class="{f["cls"]}" ' if f.get('cls') else ''
     alt = fill(f['alt'], COLS['alt'])
-    return (f'{indent}<img {cls}src="{f["src"]}"\n'
-            f'{indent}     alt="{alt}"\n'
-            f'{indent}     loading="lazy" width="{f["w"]}" height="{f["h"]}">')
+    big = f['src'].replace('.webp', '-lg.webp')
+    if f.get('cls') or not (ROOT / big).exists():
+        cls = f'class="{f["cls"]}" ' if f.get('cls') else ''
+        return (f'{indent}<img {cls}src="{f["src"]}"\n'
+                f'{indent}     alt="{alt}"\n'
+                f'{indent}     loading="lazy" width="{f["w"]}" height="{f["h"]}">')
+    i = indent
+    return (f'{i}<a class="figure-link" href="{big}">\n'
+            f'{i}  <img src="{f["src"]}"\n'
+            f'{i}       srcset="{f["src"]} {THUMB_W}w, {big} {f["w"]}w"\n'
+            f'{i}       sizes="{SIZES}"\n'
+            f'{i}       alt="{alt}"\n'
+            f'{i}       loading="lazy" width="{f["w"]}" height="{f["h"]}">\n'
+            f'{i}</a>')
 
 
 def links_html(p, indent, cls):
