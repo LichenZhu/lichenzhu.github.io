@@ -29,6 +29,7 @@ tools/
   stamp.py                  dates each page's corner stamp and the sitemap from git
   thumbs.py                 480px list copies of the paper figures (needs Pillow)
   og_card.py                renders the link-preview card (needs Chrome + Pillow)
+.github/workflows/check.yml runs tools/check.py on every push and pull request
 .nojekyll                   serve files verbatim, skip Jekyll processing
 ```
 
@@ -787,7 +788,12 @@ apostrophe has crept into visible prose, including the text the demos write
 from script; that every page parses, has exactly one `<h1>`
 and skips no heading level; that the stylesheet's braces balance and no class
 is declared without being used (a class a script adds counts as used); and
-that the stamps, the CV date and the sitemap all agree. It exits non-zero, so it can gate a commit.
+that the stamps, the CV date and the sitemap all agree.
+
+GitHub runs the same script on every push to `main` and on pull requests
+(`.github/workflows/check.yml`), so an edit made in the web editor or on
+another machine is checked too. It does not hold back the deploy; a failure
+shows as a red cross on the commit, and the log names the check that failed. It exits non-zero, so it can gate a commit.
 
 The first run found that `404.html` had no `nav-toggle` — which meant that
 below 720px, where `.nav-list` is `display: none` until the toggle opens it,
