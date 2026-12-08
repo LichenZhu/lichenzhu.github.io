@@ -3,7 +3,7 @@
     "memory-compression",
     "absent-answer",
     "keyframe-sampling",
-    "semantic-unit-aggregation"
+    "frame-phase"
   ],
   "order": [
     "keyframe-sampling",
@@ -234,7 +234,7 @@
         "h": 1255
       },
       "links": [],
-      "selected": true
+      "selected": false
     },
     {
       "id": "frame-phase",
@@ -283,7 +283,7 @@
         }
       ],
       "bibtex": "@misc{zhu2026stablescoresunstableanswers,\n  title         = {Stable Scores, Unstable Answers: Frame Phase and Option Order in Video Multiple-Choice Evaluation},\n  author        = {Lichen Zhu and Yiheng Wang and Yueqian Lin and Hai Li and Yiran Chen},\n  year          = {2026},\n  eprint        = {2610.08649},\n  archivePrefix = {arXiv},\n  primaryClass  = {cs.CV},\n  url           = {https://arxiv.org/abs/2610.08649}\n}",
-      "selected": false
+      "selected": true
     },
     {
       "id": "focusgate",

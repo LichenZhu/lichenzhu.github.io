@@ -423,35 +423,52 @@ question"
 
     <article class="pub-card">
       <div class="pub-thumb">
-        <img src="assets/images/publications/semantic-unit-aggregation.webp"
-             alt="Figure from the paper: a verbatim interaction stream is aggregated into scene, belief and entity indexes, then
-queried twelve hours later"
-             loading="lazy" width="1500" height="1255">
+        <img src="assets/images/publications/frame-phase.webp"
+             alt="Figure from the paper: the same eight-frame budget read at two grid phases returns a wrong answer at one phase
+and the correct answer at the other"
+             loading="lazy" width="1500" height="634">
       </div>
       <div class="pub-body">
-        <p class="badges"><span class="badge badge--muted">Preprint</span></p>
+        <p class="badges"><span class="badge badge--muted">arXiv</span></p>
         <h3 class="pub-title">
           <button class="pub-open" type="button">
-            Semantic-Unit Aggregation for Streaming Interaction Memory
+            Stable Scores, Unstable Answers: Frame Phase and Option Order in
+            Video Multiple-Choice Evaluation
           </button>
         </h3>
-        <p class="pub-venue"><em>Preprint</em>, 2026</p>
+        <p class="pub-venue"><em>arXiv preprint</em>, arXiv:2610.08649</p>
         <p class="pub-hint">Details <span class="arrow" aria-hidden="true">&rarr;</span></p>
       </div>
 
       <div class="pub-detail">
         <p class="pub-authors">
-          <span class="author-me">L. Zhu</span>, Y. Lin, Y. Wang, H. Li, Y. Chen
+          <span class="author-me">L. Zhu</span>, Y. Wang, Y. Lin, H. Li, Y. Chen
         </p>
         <p class="pub-venue">
-          <em>Preprint</em>, 2026
+          <em>arXiv preprint</em>, arXiv:2610.08649
         </p>
         <p class="pub-summary">
-          Streaming memory is usually chopped into fixed temporal windows, which cuts
-          events in half. We organise interaction history by semantic unit instead,
-          keeping original events intact and improving evidence retrieval over long
-          horizons.
+          Benchmarks report the frame rate of a uniform sampling grid but not its
+          phase. Two deployed samplers differing only by a half-step phase offset
+          answer 23.6% of questions differently while scoring within a point.
+          PhaseFusion averages the option posteriors of three offset grids and halves
+          that instability.
         </p>
+        <div class="pub-links">
+          <a href="https://arxiv.org/abs/2610.08649">Paper</a>
+          <details class="bibtex">
+            <summary>BibTeX</summary>
+            <pre>@misc{zhu2026stablescoresunstableanswers,
+  title         = {Stable Scores, Unstable Answers: Frame Phase and Option Order in Video Multiple-Choice Evaluation},
+  author        = {Lichen Zhu and Yiheng Wang and Yueqian Lin and Hai Li and Yiran Chen},
+  year          = {2026},
+  eprint        = {2610.08649},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2610.08649}
+}</pre>
+          </details>
+        </div>
       </div>
     </article>
 <!-- /GENERATED: selected-publications -->
@@ -479,7 +496,7 @@ queried twelve hours later"
 <!-- Corner stamp. Hard-coded; bump every page with the sed command in the README. -->
 <div class="stamp" role="status" aria-label="Page last updated">
   <span class="dot" aria-hidden="true"></span>
-  Updated <time datetime="2026-12-07">2026-12-07</time>
+  Updated <time datetime="2026-12-08">2026-12-08</time>
 </div>
 
 <footer class="site-footer">

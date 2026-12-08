@@ -372,7 +372,8 @@ Mechanics worth keeping:
 
 The top nav has three items — About, Publications, Experience. `news.html` is
 deliberately not among them; it is reached from the homepage's "All news →"
-link, and the CV from the sidebar rail. Nothing in the nav is a `#` link. Each
+link, and carries a "← Back to homepage" link (`.back-link`) above its title
+since the nav offers no obvious way back. The CV is reached from the sidebar rail. Nothing in the nav is a `#` link. Each
 page is a complete document — there is no build step and no templating, so the
 shared shell is **physically duplicated in every page**:
 
@@ -438,6 +439,11 @@ contain a boxed `TO ADD A ...` note with the exact block to copy.
 | CV | replace `assets/files/Lichen_Zhu_CV.pdf` (keep the filename) |
 
 ### Publication cards
+
+The homepage shows them as one column of rows, figure left (232px) and text
+right, at the owner's request; under 720px each card stacks figure-on-top.
+The four selected papers are the three accepted ones plus Frame Phase, set by
+`selected` and `selected_order` in `data/publications.json`.
 
 A homepage card has two halves:
 

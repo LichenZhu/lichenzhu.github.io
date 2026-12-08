@@ -781,18 +781,21 @@ html { scrollbar-color: var(--rule-2) transparent; scrollbar-width: thin; }
    effect simply becomes a static hover glow.
    ------------------------------------------------------------------------ */
 
+/* One column, a row per paper: figure on the left, text on the right. The
+   2-up grid of tall cards was the owner's to retire; rows read top to bottom
+   like the full list and take less height. Phones go back to figure-on-top. */
 .pub-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
-  gap: 1.15rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
 }
 
 .pub-card {
   --mx: 50%;
   --my: 50%;
   position: relative;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
   background: var(--bg-1);
   border: 1px solid var(--rule);
   border-radius: var(--r-lg);
@@ -840,8 +843,10 @@ html { scrollbar-color: var(--rule-2) transparent; scrollbar-width: thin; }
    quiet ground for them to sit on. */
 .pub-thumb {
   position: relative;
+  display: flex;
+  align-items: center;
   background: var(--fig-bg);
-  border-bottom: 1px solid var(--fig-line);
+  border-right: 1px solid var(--fig-line);
 }
 .pub-thumb img {
   width: 100%;
@@ -904,7 +909,7 @@ html { scrollbar-color: var(--rule-2) transparent; scrollbar-width: thin; }
 .js .pub-card:hover .pub-hint .arrow { transform: translateX(4px); }
 
 /* Full detail. Inline when JS is off; hoisted into the dialog when on. */
-.pub-detail { padding: 1.05rem 1.15rem 1.2rem; border-top: 1px solid var(--rule); }
+.pub-detail { grid-column: 1 / -1; padding: 1.05rem 1.15rem 1.2rem; border-top: 1px solid var(--rule); }
 .js .pub-detail { display: none; }
 
 .pub-authors {
@@ -1514,6 +1519,19 @@ img.fig-mark { padding: 17% 34%; }
 /* 10b. Publications page ------------------------------------------------- */
 
 .page-head { padding: 0 0 2.5rem; }
+/* news.html is not in the nav, so it carries its own way home. In the link
+   colour, not grey; Inter, not mono. */
+.back-link {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  width: fit-content;
+  margin-bottom: .9rem;
+  font-size: var(--t-fine);
+  font-weight: 500;
+}
+.back-link .arrow { transition: transform .2s ease; }
+.back-link:hover .arrow { transform: translateX(-3px); }
 .page-title {
   font-family: var(--display);
   font-weight: 600;
@@ -1701,7 +1719,8 @@ img.fig-mark { padding: 17% 34%; }
   .page-head { padding: 0 0 2rem; }
   .page-title, .error-title { font-size: 1.9rem; }
 
-  .pub-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .pub-card { grid-template-columns: minmax(0, 1fr); }
+  .pub-thumb { border-right: 0; border-bottom: 1px solid var(--fig-line); }
 
   .pub-modal {
     width: 100vw; max-width: 100vw; max-height: 92vh;
