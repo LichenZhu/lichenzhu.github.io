@@ -26,6 +26,7 @@ tools/
   check.py                  consistency checks; run before every commit
   stamp.py                  dates each page's corner stamp and the sitemap from git
   thumbs.py                 480px list copies of the paper figures (needs Pillow)
+  og_card.py                renders the link-preview card (needs Chrome + Pillow)
 .nojekyll                   serve files verbatim, skip Jekyll processing
 ```
 
@@ -668,6 +669,14 @@ Keep the id when you edit an entry — an id that changes is a link that breaks.
   allowed by `User-agent: *`.
 - Each page carries `<meta name="robots" content="index, follow, noai, noimageai">`
   for agents that read markup rather than `robots.txt`.
+- **The link preview is `assets/images/og-card.jpg`** (1200x630, set as
+  `og:image` with `twitter:card` `summary_large_image` on every page). It is
+  rendered from the site's own fonts, lockup and photo by
+  `python3 tools/og_card.py`; re-run it after changing the photo, the role line
+  or the research-interest tags, which the script keeps its own copy of. The
+  square photo it replaced was cropped or shrunk to a thumbnail by most
+  platforms. Platforms cache previews for days; LinkedIn's Post Inspector and
+  Facebook's Sharing Debugger force a refresh.
 - `index.html` ends with a JSON-LD `@graph`: a `Person`, a `WebSite`, and one
   `ScholarlyArticle` per selected paper. **Mirror any change you make to the
   selected publications there**, or search engines will see a stale list.

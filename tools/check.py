@@ -164,6 +164,9 @@ def assets():
     for f in PAGES:
         for h in re.findall(r'(?:href|src)="([^"]*)"', read(f)):
             referenced.add(h.lstrip('/').split('#')[0].split('?')[0])
+        # og:image and friends name an asset by its absolute URL
+        for h in re.findall(r'content="https://lichenzhu\.github\.io/(assets/[^"]+)"', read(f)):
+            referenced.add(h)
     css = (ROOT / 'assets/css/style.css').read_text()
     for u in re.findall(r'url\(([^)]+)\)', css):
         referenced.add('assets/' + u.strip('\'"').replace('../', ''))
