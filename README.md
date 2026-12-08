@@ -13,7 +13,7 @@ robots.txt                  crawler rules; blocks the named AI training bots
 sitemap.xml                 two URLs; bump <lastmod> when you publish changes
 assets/
   css/style.css             all styling (one file, sectioned + commented)
-  js/main.js                mobile nav, publication modal, news toggle, scroll-spy
+  js/main.js                mobile nav, photo viewer, BibTeX copy, news toggle, scroll-spy
   js/field.js               the live lattice, switched off: kept, loaded by no page
   images/logos/             Duke / XJTLU / Liverpool marks
   images/profile/           profile photo
@@ -60,7 +60,7 @@ from `assets/fonts/`, about 120 KB of latin subsets between them:
   Duke's brand palette (it is what `brand.duke.edu` serves as its web serif),
   so the unit name beside the wordmark is drawn in the same letterforms as the
   mark. A Garamond's x-height runs ~15% shorter than a grotesque at the same
-  em, which is why `--t-display` / `--t-subhead` exist as separate steps.
+  em, which is why `--t-display` exists as a separate step.
 - **Sans** — Inter. Prose, UI, and every paper title.
 - **Mono** — JetBrains Mono, in two places only: the band headings (mono caps,
   see below) and BibTeX. It used to set every piece of data as well: badges,
@@ -269,16 +269,12 @@ and Karpathy's is a bare icon row. A gradient CTA is a landing-page device;
 on a researcher's page it reads as selling something. If you ever do add a
 button, save it for an action that warrants one — booking a meeting, say.
 
-Four effects carry the rest:
+Three effects carry the rest:
 
 
 - **`.backdrop`** — a fixed dot grid plus one accent bloom, masked to fade out
   below the fold. Purely decorative, `aria-hidden`, `pointer-events: none`.
   It stays still on purpose: nothing animates behind text.
-- **Cursor-tracked card glow** — each `.pub-card` has a fill bloom (`::before`)
-  and a 1px gradient border (`::after`), both centred on `--mx` / `--my`, which
-  `main.js` writes on pointer move (one write per frame, hover-capable pointers
-  only). With JS off they fall back to the card centre.
 - **The column divider** — a sticky sidebar cannot carry a full-height border,
   so the rule between the two columns is drawn as `.layout::before`.
 - **Scroll reveal** — `main.js` adds `.reveal` to a fixed selector list and an
@@ -390,8 +386,8 @@ grep -c 'sidebar-links' index.html publications.html news.html experience.html
 ```
 
 The homepage is deliberately the fullest page: about, the six most recent
-news items, and the four selected publication cards, each with a link through
-to the page that holds the rest. News comes before the cards because it is the
+news items, and the four selected publications, each with a link through
+to the page that holds the rest. News comes before the papers because it is the
 part that changes: a returning visitor meets what is new first. When you add a
 news item, put it on `news.html` and mirror it into the homepage's `NEWS`
 section if it belongs in the recent six.
@@ -427,7 +423,7 @@ contain a boxed `TO ADD A ...` note with the exact block to copy.
 | Location / Email / GitHub / LinkedIn / Scholar / CV links | `index.html` → `<div class="sidebar-links">` (location is the `.sidebar-place` row) and the footer |
 | Biography | `index.html` → `ABOUT` |
 | Research interest tags | `index.html` → `<ul class="tags">` |
-| Selected publications (cards) | `index.html` → `SELECTED PUBLICATIONS` |
+| Selected publications | `selected` / `selected_order` in `data/publications.json`, then `tools/build_pubs.py` |
 | Recent news (6 on the homepage) | `index.html` → `NEWS`, add a `<li>` at the top |
 | Hobbies / personal voice | `experience.html` → `OUTSIDE THE LAB` |
 | Institution logos | `assets/images/logos/`, shown in `experience.html` |
@@ -438,26 +434,18 @@ contain a boxed `TO ADD A ...` note with the exact block to copy.
 | Profile photo | replace `assets/images/profile/lichen-zhu.jpg` (square) |
 | CV | replace `assets/files/Lichen_Zhu_CV.pdf` (keep the filename) |
 
-### Publication cards
+### Selected publications
 
-The homepage shows them as one column of rows, figure left (232px) and text
-right, at the owner's request; under 720px each card stacks figure-on-top.
-The four selected papers are the three accepted ones plus Frame Phase, set by
-`selected` and `selected_order` in `data/publications.json`.
+The homepage lists its four papers exactly as `publications.html` does: one
+`.entry` row each, figure left and text right (badges, title, authors, full
+venue, Paper / BibTeX), stacked figure-on-top under 720px. The only difference
+is that the homepage leaves out the summary. Both come from the same function
+in `tools/build_pubs.py`, so a paper cannot look different on the two pages.
 
-A homepage card has two halves:
-
-- the **face** — teaser, badge, title, short venue. Always visible.
-- the **detail** — `<div class="pub-detail">`: authors, full venue, summary,
-  links. `main.js` lifts it into the shared `<dialog id="pub-modal">` on click.
-
-With JavaScript off the detail simply renders inline underneath the face, so no
-content is ever unreachable. That is why `<head>` sets a `js` class on
-`<html>` before first paint — the CSS hides `.pub-detail` only when scripting is
-actually available.
-
-`publications.html` uses the older `.entry` list layout instead: full width, no
-modal, everything on the page at once.
+This replaced a 2-up grid of cards that opened a dialog on click; the owner
+wanted the plain list (December 2026), and the cards, the dialog and the cursor
+glow were removed with it. The four are the three accepted papers plus Frame
+Phase, set by `selected` and `selected_order` in `data/publications.json`.
 
 ### Conventions
 
@@ -473,17 +461,15 @@ modal, everything on the page at once.
   it genuinely is an acronym. The section labels above them (`.group-title`,
   `.subsection-title`) do still uppercase, because those are labels rather than
   names.
-- **BibTeX** goes in a `<details class="bibtex">` *inside* the `.pub-links` /
-  `.entry-links` row — closed it is one more pill, open it takes a row of its
-  own. It needs no JavaScript; `main.js` only adds the copy button, and it does
-  so through a delegated click handler because the modal clones a card's
-  `.pub-detail` and a cloned node does not carry its listeners.
+- **BibTeX** goes in a `<details class="bibtex">` *inside* the `.entry-links`
+  row — closed it is one more pill, open it takes a row of its own. It needs no
+  JavaScript; `main.js` only adds the copy button, through one delegated click
+  handler.
 
   **Equal contribution** is `"equal": true` on the authors who share it. The
   generator stars them and states the convention once above the first band on
-  `publications.html`. The modal carries its own copy of that line, because
-  the page-level one sits behind the dialog and cannot be read from there.
-  Either way the legend goes on its own line, never trailing the author list.
+  `publications.html`; the homepage carries its own copy as a footnote under
+  the selected list (`.equal-note--foot`). Either way the legend goes on its own line, never trailing the author list.
 
   **Paste the text from `arxiv.org/bibtex/<id>`, do not write it by hand.** Only
   the two arXiv papers carry a block, because those are the only two with an
@@ -507,9 +493,8 @@ modal, everything on the page at once.
   photo is opened — 160 KB on the page instead of 1.1 MB. Tiles are square with
   `object-fit: cover` because the set mixes landscape and portrait.
 - **Each tile is a real `<a>` to the full image**, so with scripting off a click
-  simply opens the file. `main.js` intercepts it and reuses the same `<dialog>`
-  pattern as the publication modal, which brings the focus trap, Escape and
-  scroll lock along for free. To add a photo, drop both sizes in
+  simply opens the file. `main.js` intercepts it and opens a `<dialog>`, which
+  brings the focus trap, Escape and scroll lock along for free. To add a photo, drop both sizes in
   `assets/images/life/gallery/` and add one `<li>`.
 - **Strip the EXIF.** Every photo here went through a fresh pixel buffer, so no
   camera data and no GPS ships. Phone photos carry coordinates.
@@ -668,7 +653,7 @@ Keep the id when you edit an entry — an id that changes is a link that breaks.
   for agents that read markup rather than `robots.txt`.
 - `index.html` ends with a JSON-LD `@graph`: a `Person`, a `WebSite`, and one
   `ScholarlyArticle` per selected paper. **Mirror any change you make to the
-  publication cards there**, or search engines will see a stale list.
+  selected publications there**, or search engines will see a stale list.
 
 ## Before you publish — things to check
 

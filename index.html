@@ -263,47 +263,36 @@
     <a class="section-link" href="publications.html">All publications <span class="arrow">&rarr;</span></a>
   </div>
 
-  <div class="pub-grid">
 <!-- GENERATED: selected-publications — from data/publications.json via tools/build_pubs.py -->
-    <article class="pub-card">
-      <div class="pub-thumb">
-        <img src="assets/images/publications/memory-compression.webp"
-             alt="Figure from the paper: a user tells an assistant facts over several days, the assistant compresses its
-conversation memory, and days later either recalls the penicillin allergy or asks the user to state it again"
-             loading="lazy" width="1600" height="573">
-      </div>
-      <div class="pub-body">
-        <p class="badges"><span class="badge">HumanSys 2026</span><span class="badge badge--award">Best Paper Award</span></p>
-        <h3 class="pub-title">
-          <button class="pub-open" type="button">
-            Will My Assistant Remember My Allergy? What Personal LLM
-            Assistants Forget When Conversation Memory Is Compressed
-          </button>
-        </h3>
-        <p class="pub-venue"><em>ACM Workshop on Human-Centered Systems</em>, 2026</p>
-        <p class="pub-hint">Details <span class="arrow" aria-hidden="true">&rarr;</span></p>
-      </div>
+  <ul class="entry-list">
 
-      <div class="pub-detail">
-        <p class="pub-authors">
-          <span class="author-me">L. Zhu</span>, Y. Lin, Y. Wang, Y. Liu, H. Li, Y. Chen
-        </p>
-        <p class="pub-venue">
-          <em>ACM Workshop on Human-Centered Systems (HumanSys)</em>, 2026. Co-located with
-          ACM MobiCom 2026
-        </p>
-        <p class="pub-summary">
-          Benchmarks report that cache eviction keeps a fact like an allergy at a 20%
-          budget, but they compress a prompt that already contains the user’s future
-          question. Hide the question until after compression and the fact survives
-          0–1% of the time, against 97% with full memory. The cause is the budget, not
-          the scorer.
-        </p>
-        <div class="pub-links">
-          <a href="https://arxiv.org/abs/2609.05767">Paper</a>
-          <details class="bibtex">
-            <summary>BibTeX</summary>
-            <pre>@misc{zhu2026assistantrememberallergypersonal,
+    <li>
+      <article class="entry">
+        <figure class="entry-figure">
+          <img src="assets/images/publications/memory-compression.webp"
+               alt="Figure from the paper: a user tells an assistant facts over several days, the assistant compresses its
+conversation memory, and days later either recalls the penicillin allergy or asks the user to state it again"
+               loading="lazy" width="1600" height="573">
+        </figure>
+        <div class="entry-body">
+          <p class="badges"><span class="badge">HumanSys 2026</span><span class="badge badge--award">Best Paper Award</span></p>
+          <h3 class="entry-title">
+            <a href="https://arxiv.org/abs/2609.05767">Will My Assistant Remember My
+            Allergy? What Personal LLM Assistants Forget When Conversation Memory Is
+            Compressed</a>
+          </h3>
+          <p class="entry-authors">
+            <span class="author-me">L. Zhu</span>, Y. Lin, Y. Wang, Y. Liu, H. Li, Y. Chen
+          </p>
+          <p class="entry-venue">
+            <em>ACM Workshop on Human-Centered Systems (HumanSys)</em>, 2026. Co-located with
+            ACM MobiCom 2026
+          </p>
+          <div class="entry-links">
+            <a href="https://arxiv.org/abs/2609.05767">Paper</a>
+            <details class="bibtex">
+              <summary>BibTeX</summary>
+              <pre>@misc{zhu2026assistantrememberallergypersonal,
   title         = {Will My Assistant Remember My Allergy? What Personal LLM Assistants Forget When Conversation Memory Is Compressed},
   author        = {Lichen Zhu and Yueqian Lin and Yiheng Wang and Yudong Liu and Hai Li and Yiran Chen},
   year          = {2026},
@@ -313,48 +302,38 @@ conversation memory, and days later either recalls the penicillin allergy or ask
   doi           = {10.1145/3842436.3843817},
   url           = {https://arxiv.org/abs/2609.05767}
 }</pre>
-          </details>
+            </details>
+          </div>
         </div>
-      </div>
-    </article>
+      </article>
+    </li>
 
-    <article class="pub-card">
-      <div class="pub-thumb">
-        <img src="assets/images/publications/streaming-absent-answer.webp"
-             alt="Figure from the paper: a viewer asks which symbol of the festival the video introduces, none of the three
+    <li>
+      <article class="entry">
+        <figure class="entry-figure">
+          <img src="assets/images/publications/streaming-absent-answer.webp"
+               alt="Figure from the paper: a viewer asks which symbol of the festival the video introduces, none of the three
 options is correct, and one model answers “B. Moose” while a reliable one answers “None of the above”"
-             loading="lazy" width="1500" height="793">
-      </div>
-      <div class="pub-body">
-        <p class="badges"><span class="badge">EMNLP 2026</span></p>
-        <h3 class="pub-title">
-          <button class="pub-open" type="button">
-            When No Answer Is Correct: Diagnosing Absent Answer Detection
-            for MLLMs in Video Understanding
-          </button>
-        </h3>
-        <p class="pub-venue"><em>EMNLP</em>, 2026</p>
-        <p class="pub-hint">Details <span class="arrow" aria-hidden="true">&rarr;</span></p>
-      </div>
-
-      <div class="pub-detail">
-        <p class="pub-authors">
-          Y. Wang, Y. Lin, <span class="author-me">L. Zhu</span>, Y. Liu, H. Li, Y. Chen
-        </p>
-        <p class="pub-venue">
-          <em>Conference on Empirical Methods in Natural Language Processing (EMNLP)</em>,
-          2026
-        </p>
-        <p class="pub-summary">
-          When the correct answer simply isn’t among the options, video MLLMs pick a
-          plausible distractor rather than abstaining. We show this failure worsens
-          under temporal reasoning and resists prompting-based fixes.
-        </p>
-        <div class="pub-links">
-          <a href="https://arxiv.org/abs/2606.08239">Paper</a>
-          <details class="bibtex">
-            <summary>BibTeX</summary>
-            <pre>@misc{wang2026answercorrectdiagnosingabsent,
+               loading="lazy" width="1500" height="793">
+        </figure>
+        <div class="entry-body">
+          <p class="badges"><span class="badge">EMNLP 2026</span></p>
+          <h3 class="entry-title">
+            <a href="https://arxiv.org/abs/2606.08239">When No Answer Is Correct: Diagnosing
+            Absent Answer Detection for MLLMs in Video Understanding</a>
+          </h3>
+          <p class="entry-authors">
+            Y. Wang, Y. Lin, <span class="author-me">L. Zhu</span>, Y. Liu, H. Li, Y. Chen
+          </p>
+          <p class="entry-venue">
+            <em>Conference on Empirical Methods in Natural Language Processing (EMNLP)</em>,
+            2026
+          </p>
+          <div class="entry-links">
+            <a href="https://arxiv.org/abs/2606.08239">Paper</a>
+            <details class="bibtex">
+              <summary>BibTeX</summary>
+              <pre>@misc{wang2026answercorrectdiagnosingabsent,
   title         = {When No Answer Is Correct: Diagnosing Absent Answer Detection for MLLMs in Video Understanding},
   author        = {Yiheng Wang and Yueqian Lin and Lichen Zhu and Yudong Liu and Hai Li and Yiran Chen},
   year          = {2026},
@@ -363,51 +342,39 @@ options is correct, and one model answers “B. Moose” while a reliable one an
   primaryClass  = {cs.AI},
   url           = {https://arxiv.org/abs/2606.08239}
 }</pre>
-          </details>
+            </details>
+          </div>
         </div>
-      </div>
-    </article>
+      </article>
+    </li>
 
-    <article class="pub-card">
-      <div class="pub-thumb">
-        <img src="assets/images/publications/keyframe-sampling.webp"
-             alt="Figure from the paper: for two video questions, the frames scored most semantically relevant differ from the
+    <li>
+      <article class="entry">
+        <figure class="entry-figure">
+          <img src="assets/images/publications/keyframe-sampling.webp"
+               alt="Figure from the paper: for two video questions, the frames scored most semantically relevant differ from the
 frames scored most evidential, with the evidence curve peaking inside the segment that actually answers the
 question"
-             loading="lazy" width="1500" height="590">
-      </div>
-      <div class="pub-body">
-        <p class="badges"><span class="badge">WACV 2027</span></p>
-        <h3 class="pub-title">
-          <button class="pub-open" type="button">
-            Query-Conditioned Evidential Keyframe Sampling for MLLM-Based
-            Long-Form Video Understanding
-          </button>
-        </h3>
-        <p class="pub-venue"><em>WACV</em>, 2027</p>
-        <p class="pub-hint">Details <span class="arrow" aria-hidden="true">&rarr;</span></p>
-      </div>
-
-      <div class="pub-detail">
-        <p class="pub-authors">
-          <sup>*</sup>Y. Wang, <sup>*</sup><span class="author-me">L. Zhu</span>, Y. Lin, Y.
-          Liu, J. Zhang, H. Li, Y. Chen
-        </p>
-        <p class="equal-note equal-note--inline"><sup>*</sup> denotes equal contribution</p>
-        <p class="pub-venue">
-          <em>IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)</em>, 2027
-        </p>
-        <p class="pub-summary">
-          An information-bottleneck formulation of keyframe selection that maximises
-          query-conditional mutual information and decomposes the combinatorial search
-          into efficient frame-level scoring, improving long-form video QA under tight
-          token budgets.
-        </p>
-        <div class="pub-links">
-          <a href="https://arxiv.org/abs/2604.01002">Paper</a>
-          <details class="bibtex">
-            <summary>BibTeX</summary>
-            <pre>@misc{wang2026queryconditionedevidentialkeyframesampling,
+               loading="lazy" width="1500" height="590">
+        </figure>
+        <div class="entry-body">
+          <p class="badges"><span class="badge">WACV 2027</span></p>
+          <h3 class="entry-title">
+            <a href="https://arxiv.org/abs/2604.01002">Query-Conditioned Evidential Keyframe
+            Sampling for MLLM-Based Long-Form Video Understanding</a>
+          </h3>
+          <p class="entry-authors">
+            <sup>*</sup>Y. Wang, <sup>*</sup><span class="author-me">L. Zhu</span>, Y. Lin, Y.
+            Liu, J. Zhang, H. Li, Y. Chen
+          </p>
+          <p class="entry-venue">
+            <em>IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)</em>, 2027
+          </p>
+          <div class="entry-links">
+            <a href="https://arxiv.org/abs/2604.01002">Paper</a>
+            <details class="bibtex">
+              <summary>BibTeX</summary>
+              <pre>@misc{wang2026queryconditionedevidentialkeyframesampling,
   title         = {Query-Conditioned Evidential Keyframe Sampling for MLLM-Based Long-Form Video Understanding},
   author        = {Yiheng Wang and Lichen Zhu and Yueqian Lin and Yudong Liu and Jingyang Zhang and Hai Li and Yiran Chen},
   year          = {2026},
@@ -416,49 +383,37 @@ question"
   primaryClass  = {cs.CV},
   url           = {https://arxiv.org/abs/2604.01002}
 }</pre>
-          </details>
+            </details>
+          </div>
         </div>
-      </div>
-    </article>
+      </article>
+    </li>
 
-    <article class="pub-card">
-      <div class="pub-thumb">
-        <img src="assets/images/publications/frame-phase.webp"
-             alt="Figure from the paper: the same eight-frame budget read at two grid phases returns a wrong answer at one phase
+    <li>
+      <article class="entry">
+        <figure class="entry-figure">
+          <img src="assets/images/publications/frame-phase.webp"
+               alt="Figure from the paper: the same eight-frame budget read at two grid phases returns a wrong answer at one phase
 and the correct answer at the other"
-             loading="lazy" width="1500" height="634">
-      </div>
-      <div class="pub-body">
-        <p class="badges"><span class="badge badge--muted">arXiv</span></p>
-        <h3 class="pub-title">
-          <button class="pub-open" type="button">
-            Stable Scores, Unstable Answers: Frame Phase and Option Order in
-            Video Multiple-Choice Evaluation
-          </button>
-        </h3>
-        <p class="pub-venue"><em>arXiv preprint</em>, arXiv:2610.08649</p>
-        <p class="pub-hint">Details <span class="arrow" aria-hidden="true">&rarr;</span></p>
-      </div>
-
-      <div class="pub-detail">
-        <p class="pub-authors">
-          <span class="author-me">L. Zhu</span>, Y. Wang, Y. Lin, H. Li, Y. Chen
-        </p>
-        <p class="pub-venue">
-          <em>arXiv preprint</em>, arXiv:2610.08649
-        </p>
-        <p class="pub-summary">
-          Benchmarks report the frame rate of a uniform sampling grid but not its
-          phase. Two deployed samplers differing only by a half-step phase offset
-          answer 23.6% of questions differently while scoring within a point.
-          PhaseFusion averages the option posteriors of three offset grids and halves
-          that instability.
-        </p>
-        <div class="pub-links">
-          <a href="https://arxiv.org/abs/2610.08649">Paper</a>
-          <details class="bibtex">
-            <summary>BibTeX</summary>
-            <pre>@misc{zhu2026stablescoresunstableanswers,
+               loading="lazy" width="1500" height="634">
+        </figure>
+        <div class="entry-body">
+          <p class="badges"><span class="badge badge--muted">arXiv</span></p>
+          <h3 class="entry-title">
+            <a href="https://arxiv.org/abs/2610.08649">Stable Scores, Unstable Answers:
+            Frame Phase and Option Order in Video Multiple-Choice Evaluation</a>
+          </h3>
+          <p class="entry-authors">
+            <span class="author-me">L. Zhu</span>, Y. Wang, Y. Lin, H. Li, Y. Chen
+          </p>
+          <p class="entry-venue">
+            <em>arXiv preprint</em>, arXiv:2610.08649
+          </p>
+          <div class="entry-links">
+            <a href="https://arxiv.org/abs/2610.08649">Paper</a>
+            <details class="bibtex">
+              <summary>BibTeX</summary>
+              <pre>@misc{zhu2026stablescoresunstableanswers,
   title         = {Stable Scores, Unstable Answers: Frame Phase and Option Order in Video Multiple-Choice Evaluation},
   author        = {Lichen Zhu and Yiheng Wang and Yueqian Lin and Hai Li and Yiran Chen},
   year          = {2026},
@@ -467,12 +422,15 @@ and the correct answer at the other"
   primaryClass  = {cs.CV},
   url           = {https://arxiv.org/abs/2610.08649}
 }</pre>
-          </details>
+            </details>
+          </div>
         </div>
-      </div>
-    </article>
+      </article>
+    </li>
+
+  </ul>
+  <p class="equal-note equal-note--foot"><sup>*</sup> denotes equal contribution</p>
 <!-- /GENERATED: selected-publications -->
-  </div>
 </section>
 
 
@@ -480,18 +438,6 @@ and the correct answer at the other"
 
 </div><!-- /.layout -->
 </div><!-- /.container -->
-
-<!-- ═══════════════════════════════════════════════════════════════════════
-     PUBLICATION MODAL — one dialog, reused by every card. Filled by main.js.
-     ═══════════════════════════════════════════════════════════════════════ -->
-<dialog class="pub-modal" id="pub-modal" aria-labelledby="pub-modal-title">
-  <button class="pub-modal-close" type="button" aria-label="Close">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-         stroke-linecap="round" aria-hidden="true">
-      <path d="M5 5l14 14M19 5L5 19"/></svg>
-  </button>
-  <div class="pub-modal-body" id="pub-modal-body"></div>
-</dialog>
 
 <!-- Corner stamp. Hard-coded; bump every page with the sed command in the README. -->
 <div class="stamp" role="status" aria-label="Page last updated">
@@ -606,19 +552,6 @@ and the correct answer at the other"
     },
     {
       "@type": "ScholarlyArticle",
-      "name": "Semantic-Unit Aggregation for Streaming Interaction Memory",
-      "author": [
-        { "@id": "https://lichenzhu.github.io/#person" },
-        { "@type": "Person", "name": "Yueqian Lin" },
-        { "@type": "Person", "name": "Yiheng Wang" },
-        { "@type": "Person", "name": "Hai Li" },
-        { "@type": "Person", "name": "Yiran Chen" }
-      ],
-      "datePublished": "2026",
-      "creativeWorkStatus": "Preprint"
-    },
-    {
-      "@type": "ScholarlyArticle",
       "name": "Query-Conditioned Evidential Keyframe Sampling for MLLM-Based Long-Form Video Understanding",
       "author": [
         { "@type": "Person", "name": "Yiheng Wang" },
@@ -635,6 +568,20 @@ and the correct answer at the other"
         "name": "IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)"
       },
       "url": "https://arxiv.org/abs/2604.01002"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Stable Scores, Unstable Answers: Frame Phase and Option Order in Video Multiple-Choice Evaluation",
+      "author": [
+        { "@id": "https://lichenzhu.github.io/#person" },
+        { "@type": "Person", "name": "Yiheng Wang" },
+        { "@type": "Person", "name": "Yueqian Lin" },
+        { "@type": "Person", "name": "Hai Li" },
+        { "@type": "Person", "name": "Yiran Chen" }
+      ],
+      "datePublished": "2026",
+      "creativeWorkStatus": "Preprint",
+      "url": "https://arxiv.org/abs/2610.08649"
     }
   ]
 }

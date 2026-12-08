@@ -45,101 +45,11 @@
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
-  /* --- Cursor-tracked glow on the publication cards ---------------------
-     The card's ::before (fill bloom) and ::after (1px gradient border) are
-     both centred on --mx / --my. We only write them while the pointer is
-     over a card, and only on devices that actually have a hover pointer.
-     -------------------------------------------------------------------- */
-  var grid = document.querySelector('.pub-grid');
-  if (grid && window.matchMedia('(hover: hover)').matches && !reduceMotion) {
-    var pending = null;
-
-    grid.addEventListener('pointermove', function (e) {
-      var card = e.target.closest('.pub-card');
-      if (!card) { return; }
-
-      // One write per frame; pointermove fires far faster than we repaint.
-      if (pending) { return; }
-      pending = requestAnimationFrame(function () {
-        pending = null;
-        var r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-      });
-    }, { passive: true });
-  }
-
-  /* --- Publication modal ------------------------------------------------
-     One <dialog> serves every card. Its contents are assembled from the card
-     itself — teaser, badges, title — plus a clone of that card's .pub-detail,
-     so nothing is duplicated in the markup.
-     -------------------------------------------------------------------- */
-  var modal = document.getElementById('pub-modal');
-  var modalBody = document.getElementById('pub-modal-body');
-
-  if (modal && modalBody && typeof modal.showModal === 'function') {
-    var lastOpener = null;
-
-    var fill = function (card) {
-      var thumb = card.querySelector('.pub-thumb img');
-      var badges = card.querySelector('.badges');
-      var opener = card.querySelector('.pub-open');
-      var detail = card.querySelector('.pub-detail');
-
-      modalBody.textContent = '';
-
-      if (thumb) {
-        var figure = document.createElement('figure');
-        figure.className = 'pub-modal-figure';
-        var img = document.createElement('img');
-        img.src = thumb.currentSrc || thumb.src;
-        img.alt = thumb.alt;
-        img.className = thumb.className;   // carries any figure modifier
-        figure.appendChild(img);
-        modalBody.appendChild(figure);
-      }
-
-      if (badges) { modalBody.appendChild(badges.cloneNode(true)); }
-
-      var title = document.createElement('h2');
-      title.className = 'pub-modal-title';
-      title.id = 'pub-modal-title';
-      title.textContent = opener ? opener.textContent.trim().replace(/\s+/g, ' ') : '';
-      modalBody.appendChild(title);
-
-      if (detail) { modalBody.appendChild(detail.cloneNode(true)); }
-    };
-
-    document.addEventListener('click', function (e) {
-      var opener = e.target.closest('.pub-open');
-      if (!opener) { return; }
-      var card = opener.closest('.pub-card');
-      if (!card) { return; }
-
-      lastOpener = opener;
-      fill(card);
-      modal.showModal();
-      modalBody.scrollTop = 0;
-    });
-
-    // Close button, plus clicks that land on the backdrop rather than the
-    // dialog's content (those report the <dialog> itself as the target).
-    modal.addEventListener('click', function (e) {
-      if (e.target.closest('.pub-modal-close') || e.target === modal) {
-        modal.close();
-      }
-    });
-
-    modal.addEventListener('close', function () {
-      if (lastOpener) { lastOpener.focus(); lastOpener = null; }
-    });
-  }
-
   /* --- Photo viewer -----------------------------------------------------
      Each tile is already a link to the full image, so with scripting off the
      gallery still works — a click just navigates to the file. Here the click
-     is intercepted and the same <dialog> pattern the publications use takes
-     over, which brings the focus trap, Escape and scroll lock with it.
+     is intercepted and a <dialog> takes over, which brings the focus trap,
+     Escape and scroll lock with it.
      -------------------------------------------------------------------- */
   var photoModal = document.getElementById('photo-modal');
   var photoImg = document.getElementById('photo-modal-img');
@@ -164,7 +74,7 @@
 
     photoModal.addEventListener('click', function (e) {
       // The dialog box is the image; anything else is the backdrop.
-      if (e.target.closest('.pub-modal-close') || e.target === photoModal) {
+      if (e.target.closest('.photo-modal-close') || e.target === photoModal) {
         photoModal.close();
       }
     });
@@ -178,10 +88,8 @@
 
   /* --- BibTeX copy button -----------------------------------------------
      The <details> already opens, closes and takes keyboard focus on its own;
-     this only adds the convenience on top. The click is delegated rather than
-     bound per button, because the modal clones a card's .pub-detail — and a
-     cloned node does not carry its listeners, so a bound handler would leave
-     the button dead inside the dialog.
+     this only adds the convenience on top. The click is delegated, so one
+     listener serves every button on the page.
      -------------------------------------------------------------------- */
   var canCopy = navigator.clipboard && window.isSecureContext;
 
@@ -241,7 +149,7 @@
   if (!reduceMotion && 'IntersectionObserver' in window) {
     var revealed = document.querySelectorAll(
       '.page-head, .section-head, .prose, .tags, ' +
-      '.pub-card, .news-list, .news-toggle, .subsection, .entry-list > li'
+      '.news-list, .news-toggle, .subsection, .entry-list > li'
     );
 
     var revealObserver = new IntersectionObserver(function (entries, obs) {
@@ -254,13 +162,6 @@
 
     Array.prototype.forEach.call(revealed, function (el) {
       el.classList.add('reveal');
-
-      // Stagger siblings that sit in the same grid or stack.
-      var peers = el.parentElement ? el.parentElement.children : null;
-      if (peers && peers.length > 1 && el.matches('.pub-card')) {
-        var i = Array.prototype.indexOf.call(peers, el);
-        el.style.transitionDelay = Math.min(i, 5) * 70 + 'ms';
-      }
 
       revealObserver.observe(el);
     });

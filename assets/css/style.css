@@ -181,7 +181,6 @@
      same em, so the display steps carry their own values rather than
      borrowing the UI scale — at --t-title they would read undersized. */
   --t-org:     1.25rem;  /* 20px — institution names                    */
-  --t-subhead: 1.375rem; /* 22px — the modal title                      */
   --t-display: 2.625rem; /* 42px — page titles, the name                */
 
   /* ── Line heights ─────────────────────────────────────────────────── */
@@ -303,7 +302,7 @@ a:hover { color: var(--ink); }
    distinction by itself. Weight is the second static cue; hover and focus
    bring the underline back, which is the interaction cue the same criterion
    asks for. */
-.prose a, .pub-summary a, .entry-summary a, .news-list a {
+.prose a, .entry-summary a, .news-list a {
   color: var(--accent-ink);
   font-weight: 500;
   text-decoration: none;
@@ -312,9 +311,8 @@ a:hover { color: var(--ink); }
   text-decoration-skip-ink: auto;
   transition: color .18s ease;
 }
-.prose a:hover, .pub-summary a:hover, .entry-summary a:hover, .news-list a:hover,
-.prose a:focus-visible, .pub-summary a:focus-visible,
-.entry-summary a:focus-visible, .news-list a:focus-visible {
+.prose a:hover, .entry-summary a:hover, .news-list a:hover,
+.prose a:focus-visible, .entry-summary a:focus-visible, .news-list a:focus-visible {
   color: var(--ink);
   text-decoration: underline;
   text-decoration-color: var(--accent);
@@ -774,168 +772,18 @@ html { scrollbar-color: var(--rule-2) transparent; scrollbar-width: thin; }
   border-color: color-mix(in srgb, var(--award) 28%, transparent);
 }
 
-/* 8. Publication cards ---------------------------------------------------
-   Two layered pseudo-elements track the cursor: ::before is a soft fill
-   bloom, ::after is a 1px gradient border masked to the edge only. main.js
-   writes --mx / --my; with JS off they fall back to the card centre and the
-   effect simply becomes a static hover glow.
-   ------------------------------------------------------------------------ */
+/* 8. Publication links and BibTeX ---------------------------------------- */
 
-/* One column, a row per paper: figure on the left, text on the right. The
-   2-up grid of tall cards was the owner's to retire; rows read top to bottom
-   like the full list and take less height. Phones go back to figure-on-top. */
-.pub-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
-}
-
-.pub-card {
-  --mx: 50%;
-  --my: 50%;
-  position: relative;
-  display: grid;
-  grid-template-columns: 232px minmax(0, 1fr);
-  background: var(--bg-1);
-  border: 1px solid var(--rule);
-  border-radius: var(--r-lg);
-  overflow: hidden;
-  transition: transform .25s cubic-bezier(.3, 0, .2, 1),
-              background-color .25s ease;
-}
-
-.pub-card::before,
-.pub-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .3s ease;
-  z-index: 1;
-}
-.pub-card::before {
-  background: radial-gradient(380px circle at var(--mx) var(--my),
-              color-mix(in srgb, var(--accent) 12%, transparent), transparent 46%);
-}
-/* Border-only gradient: paint the full box, then mask out the interior. */
-.pub-card::after {
-  padding: 1px;
-  background: radial-gradient(300px circle at var(--mx) var(--my),
-              color-mix(in srgb, var(--accent) 62%, transparent), transparent 42%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-          mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-          mask-composite: exclude;
-}
-
-@media (hover: hover) {
-  .js .pub-card:hover { transform: translateY(-3px); background: var(--bg-2); }
-  .js .pub-card:hover::before,
-  .js .pub-card:hover::after { opacity: 1; }
-}
-.pub-card:focus-within::after { opacity: 1; }
-.pub-card:focus-within .pub-open:focus-visible { outline: none; }
-
-/* Figures are transparent, theme-neutral line art drawn for this site, so
-   they need no rescuing: no dimming, no fade to hide a white plate. Just a
-   quiet ground for them to sit on. */
-.pub-thumb {
-  position: relative;
-  display: flex;
-  align-items: center;
-  background: var(--fig-bg);
-  border-right: 1px solid var(--fig-line);
-}
-.pub-thumb img {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: contain;
-  padding: 6%;
-  transition: transform .5s cubic-bezier(.3, 0, .2, 1);
-}
-@media (hover: hover) {
-  .js .pub-card:hover .pub-thumb img { transform: scale(1.03); }
-}
-
-.pub-body {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  padding: 1.05rem 1.15rem 1.15rem;
-}
-
-.pub-title {
-  font-size: var(--t-title);
-  line-height: var(--lh-snug);
-  margin-bottom: .45rem;
-}
-
-/* The title is the button; ::after stretches its hit area over the card. */
-.pub-open {
-  font: inherit; color: inherit; background: none; border: 0;
-  padding: 0; margin: 0; text-align: left; cursor: default;
-  letter-spacing: var(--tr-head);
-  transition: color .2s ease;
-}
-.js .pub-open { cursor: pointer; }
-.js .pub-open::after { content: ""; position: absolute; inset: 0; z-index: 3; }
-.js .pub-card:hover .pub-open { color: var(--accent-ink); }
-
-.pub-venue {
-  font-size: var(--t-fine);
-  color: var(--body);
-  line-height: var(--lh-normal);
-  margin-bottom: .95rem;
-}
-
-.pub-hint {
-  display: none;
-  align-items: center;
-  gap: .35rem;
-  margin: auto 0 0;
-  font-size: var(--t-fine);
-  font-weight: 600;
-  /* The link colour, not muted grey. This is the only thing telling a reader
-     the card opens at all, and on a touch screen the hover state never
-     arrives to say so. */
-  color: var(--accent-ink);
-  transition: color .2s ease;
-}
-.js .pub-hint { display: flex; }
-.js .pub-card:hover .pub-hint { color: var(--ink); }
-.pub-hint .arrow { transition: transform .2s ease; }
-.js .pub-card:hover .pub-hint .arrow { transform: translateX(4px); }
-
-/* Full detail. Inline when JS is off; hoisted into the dialog when on. */
-.pub-detail { grid-column: 1 / -1; padding: 1.05rem 1.15rem 1.2rem; border-top: 1px solid var(--rule); }
-.js .pub-detail { display: none; }
-
-.pub-authors {
-  font-size: var(--t-fine);
-  color: var(--body);
-  line-height: var(--lh-normal);
-  margin-bottom: .25rem;
-}
 .author-me { color: var(--ink); font-weight: 600; }
-.pub-summary {
-  font-size: var(--t-small);
-  line-height: var(--lh-relaxed);
-  color: var(--body);
-  margin-bottom: .8rem;
-}
 
 /* Artifact row: one pill per thing a reader can actually fetch — Paper, Code,
-   Project, Demo, BibTeX. The card row and the entry row were the same rule
-   written twice; they are one rule now, so a new pill only has to be added
-   here. align-items is flex-start because an open BibTeX panel is tall and
+   Project, Demo, BibTeX. align-items is flex-start because an open BibTeX panel is tall and
    the pills beside it must not centre against it. */
-.pub-links, .entry-links {
+.entry-links {
   display: flex; flex-wrap: wrap; align-items: flex-start;
   gap: .4rem .55rem; font-size: var(--t-fine); margin-bottom: 0;
 }
-.pub-links a, .entry-links a, .bibtex > summary {
+.entry-links a, .bibtex > summary {
   display: inline-flex; align-items: center; gap: .35rem;
   padding: .28rem .62rem;
   border: 1px solid var(--rule-2);
@@ -943,7 +791,7 @@ html { scrollbar-color: var(--rule-2) transparent; scrollbar-width: thin; }
   color: var(--body);
   transition: color .16s ease, border-color .16s ease, background-color .16s ease;
 }
-.pub-links a:hover, .entry-links a:hover, .bibtex > summary:hover {
+.entry-links a:hover, .bibtex > summary:hover {
   color: var(--ink); border-color: var(--accent); background: var(--accent-dim);
 }
 
@@ -990,66 +838,8 @@ html { scrollbar-color: var(--rule-2) transparent; scrollbar-width: thin; }
 }
 .bibtex-copy:hover { color: var(--ink); border-color: var(--accent); }
 
-/* Modal */
-.pub-modal {
-  width: min(680px, calc(100vw - 2rem));
-  max-height: min(84vh, 920px);
-  padding: 0;
-  border: 1px solid var(--rule-2);
-  border-radius: var(--r-lg);
-  background: var(--bg-1);
-  color: var(--body);
-  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .85);
-  overflow: visible;
-}
-.pub-modal::backdrop {
-  background: rgba(4, 5, 7, .72);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-}
-.pub-modal[open] { animation: modal-in .22s cubic-bezier(.3, 0, .2, 1); }
-@keyframes modal-in {
-  from { opacity: 0; transform: translateY(10px) scale(.985); }
-  to   { opacity: 1; transform: none; }
-}
-
-.pub-modal-body {
-  padding: 1.5rem 1.7rem 1.8rem;
-  overflow-y: auto;
-  max-height: min(84vh, 920px);
-  border-radius: var(--r-lg);
-}
-.pub-modal-body .pub-detail { padding: 0; border-top: 0; display: block; }
-.pub-modal-title {
-  font-family: var(--sans);
-  font-size: var(--t-subhead);
-  line-height: var(--lh-snug);
-  letter-spacing: var(--tr-head);
-  margin-bottom: .7rem;
-  padding-right: 2.2rem;
-}
-/* The card thumbnails are locked to 16:10 so the grid stays even. The modal
-   holds one figure and has no grid to keep, so forcing the same box just
-   padded a 2.8:1 figure with white: it used 43% of the height it was given.
-   Here the figure keeps its own proportions, capped so a tall one (1.2:1,
-   and the 0.8:1 university mark) cannot push the text out of view. */
-.pub-modal-figure {
-  display: flex;
-  justify-content: center;
-  margin: 0 0 1.2rem;
-  padding: 3%;
-  border: 1px solid var(--fig-line);
-  border-radius: var(--r-md);
-  background: var(--fig-bg);
-}
-.pub-modal-figure img {
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  max-height: 46vh;
-}
-
-.pub-modal-close {
+/* Close button of the photo viewer on experience.html. */
+.photo-modal-close {
   position: absolute; top: .8rem; right: .8rem;
   width: 30px; height: 30px;
   display: grid; place-items: center;
@@ -1060,10 +850,14 @@ html { scrollbar-color: var(--rule-2) transparent; scrollbar-width: thin; }
   cursor: pointer; line-height: 0;
   transition: color .15s ease, border-color .15s ease;
 }
-.pub-modal-close:hover { color: var(--ink); border-color: var(--accent); }
-.pub-modal-close svg { width: 13px; height: 13px; }
+.photo-modal-close:hover { color: var(--ink); border-color: var(--accent); }
+.photo-modal-close svg { width: 13px; height: 13px; }
 
-/* 8b. Entry list — publications.html ------------------------------------- */
+/* 8b. Entry list — publications.html and the homepage ---------------------
+   One row per paper, figure left and text right. The homepage used to show
+   its four selected papers as cards that opened a dialog; the owner wanted
+   the plain list instead, so both pages now render the same row, and the
+   homepage simply leaves out the summary. */
 
 .entry-list > li + li { border-top: 1px solid var(--rule); }
 
@@ -1113,9 +907,8 @@ img.fig-mark { padding: 17% 34%; }
 
 /* Equal-contribution marker. The legend sits beside the authors it explains
    rather than once at the top of the page: only one paper carries asterisks,
-   and a page-level legend is a thing that drifts away from what it describes.
-   Also keeps the modal self-contained, since it clones one card. */
-.pub-authors sup, .entry-authors sup { font-size: .75em; line-height: 0; }
+   and a page-level legend is a thing that drifts away from what it describes. */
+.entry-authors sup { font-size: .75em; line-height: 0; }
 
 /* The equal-contribution legend. Once, above the first band, rather than
    trailing every author list that carries an asterisk — a convention is
@@ -1126,9 +919,8 @@ img.fig-mark { padding: 17% 34%; }
   margin: -.6rem 0 2rem;
 }
 .equal-note sup { font-size: .8em; line-height: 0; }
-/* Inside the modal it sits under the authors it explains, because the
-   page-level legend is behind the dialog and cannot be read from there. */
-.equal-note--inline { font-size: var(--t-label); margin: -.1rem 0 .55rem; }
+/* On the homepage it is a footnote under the selected list instead. */
+.equal-note--foot { margin: .9rem 0 0; }
 .entry-summary {
   font-size: var(--t-small);
   line-height: var(--lh-relaxed);
@@ -1495,8 +1287,8 @@ img.fig-mark { padding: 17% 34%; }
   .gallery a:hover img { transform: scale(1.05); border-color: var(--rule-2); }
 }
 
-/* Photo viewer. Same <dialog> pattern as the publication modal, minus the
-   body — here the image is the content. */
+/* Photo viewer. A <dialog>, so focus trap, Escape and scroll lock come with
+   it; the image is the content. */
 .photo-modal {
   padding: 0;
   border: 0;
@@ -1514,7 +1306,7 @@ img.fig-mark { padding: 17% 34%; }
   border-radius: var(--r-md);
   box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .9);
 }
-.photo-modal .pub-modal-close { top: .7rem; right: .7rem; }
+.photo-modal .photo-modal-close { top: .7rem; right: .7rem; }
 
 /* 10b. Publications page ------------------------------------------------- */
 
@@ -1719,16 +1511,6 @@ img.fig-mark { padding: 17% 34%; }
   .page-head { padding: 0 0 2rem; }
   .page-title, .error-title { font-size: 1.9rem; }
 
-  .pub-card { grid-template-columns: minmax(0, 1fr); }
-  .pub-thumb { border-right: 0; border-bottom: 1px solid var(--fig-line); }
-
-  .pub-modal {
-    width: 100vw; max-width: 100vw; max-height: 92vh;
-    margin: auto auto 0;
-    border-radius: var(--r-lg) var(--r-lg) 0 0;
-  }
-  .pub-modal-body { padding: 1.4rem 1.25rem 1.6rem; max-height: 92vh; }
-
   .entry { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 1.5rem .75rem; margin: 0 -.75rem; }
   .entry-figure img { aspect-ratio: 16 / 9; }
 
@@ -1770,16 +1552,13 @@ img.fig-mark { padding: 17% 34%; }
 
 @media print {
   .site-header, .nav-toggle, .news-toggle, .skip-link,
-  .pub-hint, .pub-modal, .photo-modal, .backdrop, .stamp,
+  .photo-modal, .backdrop, .stamp,
   .gallery { display: none !important; }
   .layout::before { display: none !important; }
   body { font-size: 11pt; color: #000; background: #fff; }
   a { color: #000 !important; text-decoration: none !important; }
   .layout { display: block; }
   .sidebar { position: static; margin-bottom: 2rem; }
-  .pub-grid { display: block; }
-  .pub-card { break-inside: avoid; border: 0; margin-bottom: 1rem; }
-  .js .pub-detail { display: block !important; }
   .js .reveal { opacity: 1 !important; transform: none !important; }
   .entry { break-inside: avoid; }
   /* On paper a link is only useful if you can read where it goes — but only
@@ -1788,7 +1567,6 @@ img.fig-mark { padding: 17% 34%; }
      ugly lines into the identity block. */
   .prose a[href^="http"]::after,
   .entry-links a[href^="http"]::after,
-  .pub-links a[href^="http"]::after,
   .news-list a[href^="http"]::after {
     content: " (" attr(href) ")";
     font-size: 8.5pt;

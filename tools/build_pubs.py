@@ -32,14 +32,14 @@ university mark rather than a teaser.
                   asterisk, and the "* equal contribution" note appears by
                   itself as soon as any author carries one
     venue         {name, detail} — rendered as <em>name</em>, detail
-    venue_card    optional short form for the card face; defaults to `venue`
     summary       one or two sentences for the list; optional, for a
                   manuscript with nothing public to summarise yet
-    summary_card  the card/modal version where it differs; defaults to summary
     figure        {src, alt, w, h, cls}
     links         [{label, href}]
     bibtex        verbatim from arxiv.org/bibtex/<id>, or absent
-    selected      whether it also appears on the homepage
+    selected      whether it also appears on the homepage; the homepage order
+                  is `selected_order`, and there each paper is the same row as
+                  on publications.html, without the summary
 """
 import json
 import pathlib
@@ -57,8 +57,7 @@ END = '<!-- /GENERATED: %s -->'
 
 # Column at which each reflowed paragraph wraps. They differ because the two
 # layouts sit at different indents and the file reads better at ~100 columns.
-COLS = {'title': 92, 'authors': 96, 'venue': 96, 'summary': 88, 'alt': 110,
-        'card_title': 76, 'card_authors': 94, 'card_venue': 94, 'card_summary': 86}
+COLS = {'title': 92, 'authors': 96, 'venue': 96, 'summary': 88, 'alt': 110}
 
 
 # ── pieces ───────────────────────────────────────────────────────────────────
@@ -99,8 +98,8 @@ def shares_first(p):
     return any(a.get('equal') for a in p['authors'])
 
 
-def venue_html(p, card=False):
-    v = (p.get('venue_card') if card else None) or p['venue']
+def venue_html(p):
+    v = p['venue']
     return f'<em>{v["name"]}</em>' + (f', {v["detail"]}' if v.get('detail') else '')
 
 
@@ -135,6 +134,38 @@ def links_html(p, indent, cls):
 
 # ── the two layouts ──────────────────────────────────────────────────────────
 
+def entry_html(p, indent, summary=True, anchor=True):
+    """One <li><article class="entry"> row: figure left, text right.
+
+    publications.html and the homepage both use it, so a paper looks the same
+    on both; the homepage passes summary=False to stay short, and anchor=False
+    because the ids belong to publications.html.
+    """
+    i = indent
+    # no figure: the designed single-column layout, not a body squeezed into
+    # the 216px column the figure would have used
+    cls = 'entry' if p.get('figure') else 'entry entry--notease'
+    ident = f' id="{p["id"]}"' if anchor else ''
+    out = ['', f'{i}<li>', f'{i}  <article class="{cls}"{ident}>']
+    if p.get('figure'):
+        out += [f'{i}    <figure class="entry-figure">',
+                figure_html(p, i + '      '),
+                f'{i}    </figure>']
+    b = i + '      '
+    out.append(f'{i}    <div class="entry-body">')
+    out.append(badges_html(p, b))
+    para(out, b, 'h3 class="entry-title"', title_html(p), COLS['title'])
+    para(out, b, 'p class="entry-authors"', authors_html(p), COLS['authors'])
+    para(out, b, 'p class="entry-venue"', venue_html(p), COLS['venue'])
+    if summary and p.get('summary'):
+        para(out, b, 'p class="entry-summary"', p['summary'], COLS['summary'])
+    links = links_html(p, b, 'entry-links')
+    if links:
+        out.append(links)
+    out += [f'{i}    </div>', f'{i}  </article>', f'{i}</li>']
+    return out
+
+
 def render_entries(papers):
     out = []
     if any(shares_first(p) for p in papers):
@@ -147,60 +178,22 @@ def render_entries(papers):
                 f'    <h2 class="group-title" id="g-{key}">{heading}</h2>',
                 '    <ul class="entry-list">']
         for p in group:
-            # no figure: the designed single-column layout, not a body
-            # squeezed into the 216px column the figure would have used
-            cls = 'entry' if p.get('figure') else 'entry entry--notease'
-            out += ['', '      <li>', f'        <article class="{cls}" id="{p["id"]}">']
-            if p.get('figure'):
-                out += ['          <figure class="entry-figure">',
-                        figure_html(p, '            '),
-                        '          </figure>']
-            out.append('          <div class="entry-body">')
-            out.append(badges_html(p, '            '))
-            para(out, '            ', 'h3 class="entry-title"', title_html(p), COLS['title'])
-            para(out, '            ', 'p class="entry-authors"', authors_html(p), COLS['authors'])
-            para(out, '            ', 'p class="entry-venue"', venue_html(p), COLS['venue'])
-            if p.get('summary'):
-                para(out, '            ', 'p class="entry-summary"', p['summary'], COLS['summary'])
-            links = links_html(p, '            ', 'entry-links')
-            if links:
-                out.append(links)
-            out += ['          </div>', '        </article>', '      </li>']
+            out += entry_html(p, '      ')
         out += ['', '    </ul>', '  </section>', '']
     return '\n'.join(out).rstrip('\n')
 
 
-def render_cards(papers, selected_order):
+def render_selected(papers, selected_order):
     by_id = {p['id']: p for p in papers}
-    out = []
-    for pid in selected_order:
-        p = by_id[pid]
-        out += ['', '    <article class="pub-card">']
-        if p.get('figure'):
-            out += ['      <div class="pub-thumb">', figure_html(p, '        '),
-                    '      </div>']
-        out.append('      <div class="pub-body">')
-        out.append(badges_html(p, '        '))
-        out += ['        <h3 class="pub-title">', '          <button class="pub-open" type="button">']
-        out.append(fill(title_html(p, link=False), COLS['card_title'], '            '))
-        out += ['          </button>', '        </h3>']
-        out.append(f'        <p class="pub-venue">{venue_html(p, card=True)}</p>')
-        out.append('        <p class="pub-hint">Details '
-                   '<span class="arrow" aria-hidden="true">&rarr;</span></p>')
-        out += ['      </div>', '', '      <div class="pub-detail">']
-        para(out, '        ', 'p class="pub-authors"', authors_html(p), COLS['card_authors'])
-        if shares_first(p):
-            # the dialog is on its own — the page-level legend behind it is
-            # not visible, so this one carries its own, on its own line
-            out.append(f'        <p class="equal-note equal-note--inline">{EQUAL_NOTE}</p>')
-        para(out, '        ', 'p class="pub-venue"', venue_html(p), COLS['card_venue'])
-        para(out, '        ', 'p class="pub-summary"',
-             p.get('summary_card') or p['summary'], COLS['card_summary'])
-        links = links_html(p, '        ', 'pub-links')
-        if links:
-            out.append(links)
-        out += ['      </div>', '    </article>']
-    out.append('')
+    chosen = [by_id[pid] for pid in selected_order]
+    out = ['  <ul class="entry-list">']
+    for p in chosen:
+        out += entry_html(p, '    ', summary=False, anchor=False)
+    out += ['', '  </ul>']
+    if any(shares_first(p) for p in chosen):
+        # the page-level legend lives on publications.html, so the homepage
+        # carries its own, under the list as a footnote
+        out.append(f'  <p class="equal-note equal-note--foot">{EQUAL_NOTE}</p>')
     return '\n'.join(out)
 
 
@@ -230,7 +223,7 @@ def main():
     drift = splice(ROOT / 'publications.html', 'publication-entries',
                    render_entries(data['papers']), check)
     drift += splice(ROOT / 'index.html', 'selected-publications',
-                    render_cards(data['papers'], data['selected_order']), check)
+                    render_selected(data['papers'], data['selected_order']), check)
     if drift and check:
         sys.exit(1)
 
