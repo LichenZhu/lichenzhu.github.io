@@ -44,6 +44,19 @@ def strip_comments(s):
     return re.sub(r'<!--.*?-->', '', s, flags=re.S)
 
 
+# The scripts the pages load. field.js is kept on purpose with nothing loading
+# it (see "The live lattice" in the README), so it is held to nothing.
+SCRIPTS = sorted(p for p in (ROOT / 'assets/js').glob('*.js') if p.name != 'field.js')
+
+
+def js_strings(path):
+    """The string literals of a script, comments removed first."""
+    s = re.sub(r'/\*.*?\*/', '', path.read_text(), flags=re.S)
+    s = re.sub(r'(?m)(^|[^:\\])//.*$', r'\1', s)
+    return [a or b for a, b in
+            re.findall(r"'((?:[^'\\\n]|\\.)*)'|\"((?:[^\"\\\n]|\\.)*)\"", s)]
+
+
 def block(s, start, end):
     i = s.find(start)
     if i < 0:
@@ -107,6 +120,15 @@ def house_rules():
             holes.append(f)
         if re.search(r"[A-Za-z]'[A-Za-z]", body):
             straight.append(f)
+    # the demos write their text from script, so their strings are prose too
+    for js in SCRIPTS:
+        text = ' '.join(js_strings(js))
+        if re.search(r'—|&mdash;', text):
+            dashes.append(js.name)
+        if '·' in text:
+            dots.append(js.name)
+        if "\\'" in text:
+            straight.append(js.name)
     report('no middle dots as separators', not dots, ', '.join(dots))
     report('no em dashes', not dashes, ', '.join(dashes))
     report('no placeholders left', not holes, ', '.join(holes))
@@ -145,8 +167,11 @@ def stylesheet():
     for f in PAGES:
         for m in re.findall(r'class="([^"]*)"', read(f)):
             used.update(m.split())
-    js = (ROOT / 'assets/js/main.js').read_text()
-    used.update(re.findall(r"['\"]\.?([a-z][a-z0-9-]{2,})['\"]", js))
+    # classes a script adds; a string may hold several, space-separated
+    for js in SCRIPTS:
+        for text in js_strings(js):
+            if re.fullmatch(r'\.?[a-z][a-z0-9-]+(?: [a-z][a-z0-9-]+)*', text):
+                used.update(text.lstrip('.').split())
     declared = set(re.findall(r'\.([a-zA-Z][\w-]+)', bare))
     # badge--award is in use as of the HumanSys oral; keep it out of the spares
     # so the next unused class still gets reported.

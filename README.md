@@ -14,10 +14,12 @@ sitemap.xml                 two URLs; bump <lastmod> when you publish changes
 assets/
   css/style.css             all styling (one file, sectioned + commented)
   js/main.js                mobile nav, image viewer, BibTeX copy, news toggle, scroll-spy
+  js/demos.js               the paper demos on publications.html, built on first open
   js/field.js               the live lattice, switched off: kept, loaded by no page
   images/logos/             Duke / XJTLU / Liverpool marks
   images/profile/           profile photo
   images/publications/      paper figures: <name>.webp (480px list copy) + <name>-lg.webp
+  images/demos/             frames cut from the papers' figures for the demos
   files/Lichen_Zhu_CV.pdf   CV
   favicon.svg
 data/publications.json      every paper, once; tools/build_pubs.py writes it into the pages
@@ -716,7 +718,7 @@ whether it also shows on the homepage — the homepage is a selection, not the
 whole list, so adding a paper does not disturb it unless you ask.
 
 **This is not a build step for the site.** What ships is still plain static
-HTML with no runtime JavaScript, and a visitor never needs this to have run —
+HTML, and a visitor never needs this to have run —
 GitHub Pages serves the committed files. It is a build step for the *author*,
 and `tools/check.py` fails when the pages and the pool disagree, so forgetting
 to run it is a caught error rather than a silent one.
@@ -724,6 +726,44 @@ to run it is a caught error rather than a silent one.
 Only the regions between `<!-- GENERATED: ... -->` and `<!-- /GENERATED: ... -->`
 are touched. Edit inside them and the next run overwrites you; everything else
 on both pages is hand-written as before.
+
+## Paper demos
+
+Five papers on `publications.html` carry a **Try it** pill after BibTeX. It
+opens a small hands-on version of the paper's main finding, so a visitor can
+see the result in a few seconds instead of reading the abstract for it.
+
+| Paper | What the reader does | Numbers from |
+|---|---|---|
+| Allergy (HumanSys 2026) | compresses the memory after or before the question arrives, then slides the budget until the allergy comes back | Table 1, Table 4, Fig. 1 |
+| Frame phase | moves the 8-frame grid by a third of a step and watches the answer flip; compares four samplers already in deployment | Fig. 1, Fig. 2, Table 1B |
+| Absent answer (EMNLP 2026) | answers a question whose right option was removed, then sees how often 11 models notice, in four settings | Table 1, Fig. 1, Fig. 5 |
+| Keyframe sampling (WACV 2027) | picks the frame they would keep, then sees which one CLIP and the evidence score rank first; accuracy by frame budget | Fig. 1, Table 6 |
+| Turn-taking | plays a handover between people and between two speech models, then answers A themselves and sees where they land | Table 1 |
+
+The rules every demo keeps:
+
+- **Every number is one the paper reports**, and each panel names the table or
+  figure under it. What is drawn rather than measured (grid ticks, turn
+  lengths, word timings) says so in the same line.
+- **Images are the papers' own frames**, cut from the arXiv PDFs with
+  `pdfimages` and saved as WebP in `assets/images/demos/`. The PDFs and the raw
+  extractions are in `_source/papers/` and `_source/demos/`.
+- **Nothing moves on its own.** Each change follows a click, a key or the
+  slider; with reduced motion the transitions are off and the turn-taking
+  playback jumps to its end.
+- **The page pays nothing until someone asks.** The pill is a `<details>`, like
+  BibTeX, and `demos.js` builds the panel the first time it opens. Without
+  script the pills are hidden (`.js .demo`), since there would be nothing to try.
+- **Publications page only.** `build_pubs.py` never puts a pill on the homepage.
+
+To add one, write a builder in `demos.js`, register it in `DEMOS` under the
+paper's id, and set `"demo": true` on the paper in `data/publications.json`. A
+pill whose id has no builder removes itself. Styles are section 8c of the
+stylesheet. The panel lays itself out by its own width with container queries,
+because it sits in the text column beside the figure on a desktop and spans the
+screen on a phone; `--good` and `--bad` are its two colours, for a fact kept or
+an answer right, and a fact evicted or an answer wrong.
 
 ## Keeping the five pages honest
 
@@ -743,10 +783,11 @@ python3 tools/check.py
 It checks that the four repeated blocks are identical once `aria-current` and
 404's absolute paths are normalised away; that every local link resolves and no
 asset is unreferenced; that no middle dot, em dash, placeholder or straight
-apostrophe has crept into visible prose; that every page parses, has exactly one `<h1>`
+apostrophe has crept into visible prose, including the text the demos write
+from script; that every page parses, has exactly one `<h1>`
 and skips no heading level; that the stylesheet's braces balance and no class
-is declared without being used; and that the stamps, the CV date and the
-sitemap all agree. It exits non-zero, so it can gate a commit.
+is declared without being used (a class a script adds counts as used); and
+that the stamps, the CV date and the sitemap all agree. It exits non-zero, so it can gate a commit.
 
 The first run found that `404.html` had no `nav-toggle` — which meant that
 below 720px, where `.nav-list` is `display: none` until the toggle opens it,

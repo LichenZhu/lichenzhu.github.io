@@ -129,6 +129,13 @@
   --award:      #4ade80;
   --award-dim:  rgba(74, 222, 128, .13);
 
+  /* Right and wrong in the paper demos (8c): a kept fact, a correct answer;
+     an evicted fact, a wrong one. Both clear 4.5:1 as text on either theme. */
+  --good:       #4ade80;
+  --good-dim:   rgba(74, 222, 128, .12);
+  --bad:        #ff7a7a;
+  --bad-dim:    rgba(255, 122, 122, .12);
+
   /* "First Class Honours" keeps the older gold — a degree classification
      reads as a classic distinction, not a conference one, so it stays on its
      own token rather than following --award's move to green. */
@@ -239,6 +246,11 @@
 
     --award:      #15803d;
     --award-dim:  rgba(21, 128, 61, .10);
+
+    --good:       #15803d;
+    --good-dim:   rgba(21, 128, 61, .08);
+    --bad:        #c0262d;
+    --bad-dim:    rgba(192, 38, 45, .07);
 
     --gold:       #8a6a1f;
   }
@@ -784,7 +796,7 @@ html { scrollbar-color: var(--rule-2) transparent; scrollbar-width: thin; }
   display: flex; flex-wrap: wrap; align-items: flex-start;
   gap: .4rem .55rem; font-size: var(--t-fine); margin-bottom: 0;
 }
-.entry-links a, .bibtex > summary {
+.entry-links a, .bibtex > summary, .demo > summary {
   display: inline-flex; align-items: center; gap: .35rem;
   padding: .28rem .62rem;
   border: 1px solid var(--rule-2);
@@ -792,7 +804,7 @@ html { scrollbar-color: var(--rule-2) transparent; scrollbar-width: thin; }
   color: var(--body);
   transition: color .16s ease, border-color .16s ease, background-color .16s ease;
 }
-.entry-links a:hover, .bibtex > summary:hover {
+.entry-links a:hover, .bibtex > summary:hover, .demo > summary:hover {
   color: var(--ink); border-color: var(--accent); background: var(--accent-dim);
 }
 
@@ -946,6 +958,363 @@ img.fig-mark { padding: 17% 34%; }
   color: var(--body);
   max-width: 64ch;
   margin-bottom: .8rem;
+}
+
+/* 8c. Paper demos (publications.html) --------------------------------------
+   A "Try it" pill after BibTeX opens a small hands-on version of the paper's
+   main finding. The pill is a <details> like BibTeX; assets/js/demos.js builds
+   the panel on first open. Every number in a panel is one the paper reports,
+   and the panel names the table or figure. Without script there is nothing to
+   try, so the pill only shows once the page has the `js` class. */
+
+.demo { display: none; min-width: 0; }
+.js .demo { display: block; }
+.demo[open] { flex-basis: 100%; }
+.demo > summary {
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  color: var(--accent-ink);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  font-weight: 500;
+}
+.demo > summary::-webkit-details-marker { display: none; }
+.demo > summary::before {
+  content: "";
+  width: .46em; height: .56em;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  transition: transform .2s ease;
+}
+.demo[open] > summary::before { transform: rotate(90deg); }
+/* An open demo is a panel of its own; the row highlight would only blur it. */
+@media (hover: hover) { .entry:has(.demo[open]):hover { background: none; } }
+
+.demo-body {
+  container-type: inline-size;
+  margin-top: .55rem;
+  padding: 1.15rem 1.25rem 1.05rem;
+  background: var(--bg-1);
+  border: 1px solid var(--rule-2);
+  border-radius: var(--r-md);
+  font-size: var(--t-fine);
+  line-height: var(--lh-normal);
+  color: var(--body);
+}
+.demo-body p { margin: 0; }
+/* Figures that change in place keep their width; prose keeps Inter's own. */
+.demo-val, .demo-num, .demo-ticks, .demo-scale { font-variant-numeric: tabular-nums lining-nums; }
+.demo-body img { display: block; max-width: 100%; height: auto; }
+
+/* Steps, prompts and notes. No grey: notes and sources step down in size. */
+.demo-h {
+  display: flex; align-items: center; gap: .55rem;
+  font-size: var(--t-small); font-weight: 600; color: var(--ink);
+  line-height: var(--lh-snug);
+}
+.demo-body .demo-h { margin-bottom: .8rem; }
+.demo-n {
+  flex: none;
+  display: inline-grid; place-items: center;
+  width: 1.4rem; height: 1.4rem;
+  border-radius: 50%;
+  font-size: var(--t-micro); font-weight: 600;
+  color: var(--accent-ink);
+  background: var(--accent-dim);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.demo-body .demo-h2 { margin: 1rem 0 .5rem; font-weight: 600; color: var(--ink); }
+.demo-body .demo-q { margin-bottom: .75rem; font-size: var(--t-small); color: var(--ink); }
+.demo-body .demo-note { margin-top: .7rem; max-width: 72ch; }
+.demo-body .demo-src {
+  margin-top: .85rem; padding-top: .6rem;
+  border-top: 1px solid var(--rule);
+  font-size: var(--t-label);
+}
+.demo-part { margin-top: 1.25rem; padding-top: 1.15rem; border-top: 1px solid var(--rule); }
+
+/* Controls: a row of exclusive choices, plain buttons, one primary button. */
+.demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-bottom: .9rem; }
+.demo-seg { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .9rem; }
+.demo-row .demo-seg { margin-bottom: 0; }
+.demo-seg button, .demo-option, .demo-pair, .demo-pick {
+  font: inherit; font-size: var(--t-fine);
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--rule-2);
+  cursor: pointer;
+  transition: color .16s ease, border-color .16s ease, background-color .16s ease;
+}
+.demo-seg button { padding: .3rem .75rem; border-radius: 100px; line-height: var(--lh-snug); text-align: left; }
+.demo-seg button:hover, .demo-option:hover, .demo-pair:hover, .demo-pick:hover { border-color: var(--accent); }
+.demo-seg button[aria-pressed="true"], .demo-option[aria-pressed="true"], .demo-pair[aria-pressed="true"] {
+  border-color: var(--accent); background: var(--accent-dim);
+}
+.demo-btn {
+  font: inherit; font-size: var(--t-fine); font-weight: 600;
+  min-width: 5.5rem;
+  padding: .34rem 1rem;
+  border: 0; border-radius: 100px;
+  color: var(--bg);
+  background: var(--accent-ink);
+  cursor: pointer;
+  transition: background-color .16s ease;
+}
+.demo-btn:hover { background: var(--accent); }
+.demo-hint { font-size: var(--t-fine); }
+
+.demo-tag {
+  display: inline-block;
+  padding: .05rem .45rem;
+  border-radius: 100px;
+  font-size: var(--t-micro); font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg-2);
+  white-space: nowrap;
+}
+.demo-tag.is-good { color: var(--good); background: var(--good-dim); }
+.demo-tag.is-bad { color: var(--bad); background: var(--bad-dim); }
+
+/* Bars: label, track, value. */
+.demo-bars {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, max-content) minmax(0, 1fr) 3.4rem;
+  align-items: center;
+  gap: .38rem .8rem;
+}
+.demo-bar-label { color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.demo-track { display: block; height: .5rem; border-radius: 100px; background: var(--rule); overflow: hidden; }
+.demo-fill {
+  display: block; height: 100%; width: 0;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width .45s cubic-bezier(.2, 0, .2, 1), background-color .2s ease;
+}
+.demo-fill.is-good { background: var(--good); }
+.demo-fill.is-bad { background: var(--bad); }
+.demo-val { text-align: right; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.demo-track:has(.is-bad) + .demo-val { color: var(--bad); }
+.demo-track:has(.is-good) + .demo-val { color: var(--good); }
+
+/* A big number with its caption. */
+.demo-out { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .7rem; margin-top: .9rem; }
+.demo-num { font-size: 1.6rem; font-weight: 600; line-height: 1.15; letter-spacing: -.01em; color: var(--ink); }
+.demo-cap { flex: 1 1 16rem; }
+
+/* Allergy: a week of chat, the compression line, and the reply. */
+.demo-chat { display: grid; gap: .4rem; margin-bottom: .2rem; }
+.demo-msg, .demo-reply {
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, max-content) auto;
+  align-items: center;
+  gap: .65rem;
+}
+.demo-day { font-size: var(--t-label); font-weight: 600; color: var(--ink); }
+.demo-msg .demo-tag { justify-self: start; }
+.demo-bubble {
+  padding: .3rem .7rem;
+  border: 1px solid var(--rule-2);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--ink);
+  transition: border-color .2s ease, background-color .2s ease;
+}
+.demo-bubble.is-gone {
+  border-style: dashed; border-color: var(--bad);
+  background: transparent;
+  text-decoration: line-through; text-decoration-color: var(--bad);
+}
+.demo-reply { margin-top: .15rem; }
+.demo-reply.is-good .demo-bubble { border-color: color-mix(in srgb, var(--good) 55%, transparent); background: var(--good-dim); }
+.demo-reply.is-bad .demo-bubble { border-color: color-mix(in srgb, var(--bad) 55%, transparent); background: var(--bad-dim); }
+.demo-cut {
+  display: flex; align-items: center; gap: .65rem;
+  margin: .1rem 0;
+  font-size: var(--t-label); font-weight: 600;
+  color: var(--accent-ink);
+}
+.demo-cut::before, .demo-cut::after {
+  content: ""; flex: 1;
+  border-top: 1px dashed color-mix(in srgb, var(--accent) 65%, transparent);
+}
+
+.demo-slider { display: flex; align-items: center; gap: .9rem; margin-bottom: .2rem; }
+.demo-slider label { font-weight: 600; color: var(--ink); white-space: nowrap; }
+.demo-slider input { flex: 0 1 16rem; min-width: 0; accent-color: var(--accent-ink); }
+.demo-slider .demo-val { min-width: 2.6rem; text-align: left; }
+
+.demo-ladder { position: relative; height: 1.15rem; border-radius: var(--r-sm); background: var(--rule); }
+.demo-ladder-fill {
+  position: absolute; left: 0; top: 0; bottom: 0;
+  border-radius: var(--r-sm);
+  background: var(--accent);
+  transition: width .45s cubic-bezier(.2, 0, .2, 1);
+}
+.demo-span {
+  position: absolute; top: -3px; bottom: -3px;
+  border: 2px solid var(--bad);
+  border-radius: 5px;
+  background: var(--bad-dim);
+  transition: border-color .2s ease, background-color .2s ease;
+}
+.demo-span.is-reached { border-color: var(--good); background: var(--good-dim); }
+.demo-ticks { position: relative; height: 1.3rem; font-size: var(--t-label); }
+.demo-ticks span { position: absolute; top: .3rem; transform: translateX(-50%); white-space: nowrap; }
+.demo-ticks span:first-child { transform: none; }
+.demo-ticks span:last-child { transform: translateX(-100%); }
+.demo-body .demo-legend { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin-top: .35rem; font-size: var(--t-label); }
+.demo-legend-item { display: inline-flex; align-items: center; gap: .45rem; }
+.demo-key { width: .95rem; height: .6rem; border-radius: 2px; }
+.demo-key--fill { background: var(--accent); }
+.demo-key--span { border: 2px solid var(--bad); background: var(--bad-dim); }
+
+/* Frame phase: the sampling grid, the frames it picks, the answer. */
+.demo-axis { display: block; width: 100%; height: auto; overflow: visible; }
+.demo-axis-line { stroke: var(--rule-2); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.demo-marks rect { fill: var(--accent); }
+.demo-ghost rect { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 2; vector-effect: non-scaling-stroke; }
+.demo-marks, .demo-ghost { transition: transform .45s cubic-bezier(.2, 0, .2, 1); }
+.demo-axis-labels { display: flex; justify-content: space-between; margin: .1rem 0 .7rem; font-size: var(--t-label); }
+.demo-film { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; }
+.demo-film img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-sm); border: 1px solid var(--rule); }
+.demo-verdict {
+  display: flex; align-items: baseline; gap: .6rem;
+  margin-top: .7rem;
+  padding: .5rem .75rem;
+  border: 1px solid var(--rule-2);
+  border-radius: var(--r-md);
+}
+.demo-verdict.is-good { border-color: color-mix(in srgb, var(--good) 50%, transparent); background: var(--good-dim); }
+.demo-verdict.is-bad { border-color: color-mix(in srgb, var(--bad) 50%, transparent); background: var(--bad-dim); }
+.demo-said { color: var(--ink); }
+
+.demo-samplers { display: grid; gap: .2rem; }
+.demo-sampler {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: .8rem;
+  padding: .2rem .45rem;
+  margin: 0 -.45rem;
+  border-radius: var(--r-sm);
+  transition: background-color .2s ease;
+}
+.demo-sampler-name { color: var(--ink); }
+.demo-sampler .demo-axis { height: 16px; }
+.demo-sampler rect { fill: var(--muted); transition: fill .2s ease; }
+.demo-sampler.is-on { background: var(--accent-dim); }
+.demo-sampler.is-on rect { fill: var(--accent); }
+.demo-pairs { display: grid; gap: .3rem; }
+.demo-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr) 3.4rem;
+  align-items: center;
+  gap: .8rem;
+  padding: .3rem .55rem;
+  border-color: transparent;
+  border-radius: var(--r-sm);
+  background: none;
+  text-align: left;
+}
+
+/* Absent answer: the frame and the question. */
+.demo-quiz { display: grid; gap: .9rem; }
+@container (min-width: 600px) {
+  .demo-quiz { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: start; }
+}
+.demo-frame { width: 100%; border-radius: var(--r-sm); border: 1px solid var(--rule); }
+.demo-options { display: grid; gap: .35rem; }
+.demo-option { padding: .38rem .75rem; border-radius: var(--r-md); text-align: left; }
+.demo-option.is-good { border-color: var(--good); background: var(--good-dim); }
+.demo-option.is-bad { border-color: var(--bad); background: var(--bad-dim); }
+
+/* Keyframes: two frames to choose between. */
+.demo-pick-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.demo-pick {
+  display: grid; gap: .45rem; align-content: start;
+  padding: .4rem;
+  border-radius: var(--r-md);
+  text-align: left;
+}
+.demo-pick img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-sm); }
+.demo-pick-label { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .45rem; min-height: 1.5em; padding: 0 .15rem; }
+.demo-pick.is-good { border-color: var(--good); background: var(--good-dim); }
+.demo-pick.is-bad { border-color: var(--bad); background: var(--bad-dim); }
+
+/* Turn-taking: two speakers on one time axis, and a scale for the reader. */
+.demo-lanes { position: relative; display: grid; gap: .45rem; margin-bottom: .9rem; }
+.demo-lane { display: grid; grid-template-columns: 1.2rem minmax(0, 1fr); align-items: center; gap: .6rem; }
+.demo-lane-track { position: relative; height: 1.1rem; border-radius: var(--r-sm); background: var(--rule); }
+.demo-lane-bar { position: absolute; top: 0; bottom: 0; border-radius: var(--r-sm); background: var(--accent); }
+.demo-lane + .demo-lane .demo-lane-bar { background: var(--accent-2); }
+.demo-lane-over { position: absolute; top: -.25rem; bottom: -.25rem; left: 1.8rem; right: 0; pointer-events: none; }
+.demo-gap {
+  position: absolute; top: 0; bottom: 0;
+  border-left: 1px dashed var(--ink); border-right: 1px dashed var(--ink);
+  background: var(--accent-dim);
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+.demo-gap.is-on { opacity: 1; }
+.demo-head { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--ink); opacity: 0; }
+.demo-head.is-on { opacity: 1; }
+
+.demo-body .demo-said-line { min-height: 1.6em; margin: .2rem 0 .5rem; font-size: var(--t-small); color: var(--ink); }
+.demo-said-line.is-speaking::after {
+  content: "";
+  display: inline-block;
+  width: .55rem; height: .55rem;
+  margin-left: .55rem;
+  border-radius: 50%;
+  background: var(--good);
+  animation: demo-pulse 1s ease-in-out infinite alternate;
+}
+@keyframes demo-pulse { to { transform: scale(.6); } }
+/* Rows, top to bottom: the reader's mark, the reference labels, the axis,
+   "A stops". The reader's label gets a row of its own so it can never sit on
+   top of another label. */
+.demo-scale { position: relative; height: 4.1rem; margin: .3rem .9rem .2rem; font-size: var(--t-label); }
+.demo-scale::before { content: ""; position: absolute; left: 0; right: 0; top: 2.75rem; border-top: 1px solid var(--rule-2); }
+.demo-scale > span { position: absolute; white-space: nowrap; color: var(--ink); }
+.demo-mark { top: 1.2rem; height: 1.55rem; display: flex; flex-direction: column; align-items: center; transform: translateX(-50%); }
+.demo-mark::after { content: ""; flex: 1; width: 1px; margin-top: .1rem; background: var(--ink); }
+.demo-mark.is-below { top: 2.75rem; flex-direction: column-reverse; }
+.demo-mark.is-below::after { margin: 0 0 .1rem; }
+.demo-band {
+  top: 1.2rem; height: 1.55rem;
+  display: flex; justify-content: center;
+}
+.demo-band::after {
+  content: "";
+  position: absolute; left: 0; right: 0; top: 1.1rem; bottom: 0;
+  background: var(--accent-dim);
+  border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+}
+.demo-you { top: 0; transform: translateX(-50%); font-weight: 600; display: none; }
+.demo-you.is-on, .demo-you-dot.is-on { display: block; }
+.demo-you-dot {
+  display: none;
+  top: 2.75rem;
+  width: .7rem; height: .7rem;
+  margin: -.35rem 0 0 -.35rem;
+  border-radius: 50%;
+  background: var(--accent-ink);
+  box-shadow: 0 0 0 3px var(--bg-1);
+}
+
+/* The panel follows its own width, not the window's: it sits in the text
+   column beside the figure on a desktop and spans the screen on a phone. */
+@container (max-width: 520px) {
+  .demo-sampler { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
+  .demo-pair { grid-template-columns: minmax(0, 1fr) 3.4rem; gap: .2rem .8rem; }
+  .demo-pair .demo-bar-label { grid-column: 1 / -1; }
+  .demo-film { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .demo-pick-row { grid-template-columns: minmax(0, 1fr); }
+  .demo-msg, .demo-reply { grid-template-columns: 2.4rem minmax(0, 1fr); }
+  .demo-msg .demo-tag { grid-column: 2; margin-top: -.2rem; }
 }
 
 /* 9. News --------------------------------------------------------------- */
@@ -1539,6 +1908,7 @@ img.fig-mark { padding: 17% 34%; }
   .entry { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 1.5rem .75rem; margin: 0 -.75rem; }
   .entry-list--compact .entry { grid-template-columns: minmax(0, 1fr); gap: .8rem; padding: 1.1rem .75rem; }
   .entry-figure img { aspect-ratio: 16 / 9; }
+  .demo-body { padding: .95rem .9rem .9rem; }
 
   .news-list > li { grid-template-columns: minmax(0, 1fr); gap: .1rem; padding: .45rem 0; }
   /* One column now, so column 2 does not exist — without this the photo
@@ -1579,7 +1949,7 @@ img.fig-mark { padding: 17% 34%; }
 @media print {
   .site-header, .nav-toggle, .news-toggle, .skip-link,
   .viewer, .backdrop, .stamp,
-  .gallery { display: none !important; }
+  .gallery, .demo { display: none !important; }
   .layout::before { display: none !important; }
   body { font-size: 11pt; color: #000; background: #fff; }
   a { color: #000 !important; text-decoration: none !important; }

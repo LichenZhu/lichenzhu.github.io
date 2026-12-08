@@ -11,8 +11,8 @@ both pages, between markers, leaving everything outside them alone.
     python3 tools/build_pubs.py            # rewrite the generated regions
     python3 tools/build_pubs.py --check    # report drift, change nothing
 
-It is not a build step for the *site*: what ships is still plain static HTML
-with no runtime JavaScript, and a visitor never needs this to have run. It is
+It is not a build step for the *site*: what ships is still plain static HTML,
+and a visitor never needs this to have run. It is
 a build step for the *author*, and tools/check.py fails if the pages and the
 pool disagree, so a forgotten run is a caught error rather than a silent one.
 
@@ -42,6 +42,10 @@ university mark rather than a teaser.
     selected      whether it also appears on the homepage; the homepage order
                   is `selected_order`, and there each paper is the same row as
                   on publications.html, without the summary
+    demo          true if assets/js/demos.js has a demo under this paper's id;
+                  publications.html then gets a "Try it" pill after BibTeX
+                  (never the homepage). The pill is a <details>, built on first
+                  open, so the page costs nothing until someone asks.
 """
 import json
 import pathlib
@@ -140,8 +144,9 @@ def figure_html(p, indent):
             f'{i}</a>')
 
 
-def links_html(p, indent, cls):
-    if not p.get('links') and not p.get('bibtex'):
+def links_html(p, indent, cls, demo=False):
+    demo = demo and p.get('demo')
+    if not p.get('links') and not p.get('bibtex') and not demo:
         return None
     out = [f'{indent}<div class="{cls}">']
     out += [f'{indent}  <a href="{l["href"]}">{l["label"]}</a>' for l in p.get('links', [])]
@@ -150,18 +155,24 @@ def links_html(p, indent, cls):
                 f'{indent}    <summary>BibTeX</summary>',
                 f'{indent}    <pre>{p["bibtex"]}</pre>',
                 f'{indent}  </details>']
+    if demo:
+        out += [f'{indent}  <details class="demo" data-demo="{p["id"]}">',
+                f'{indent}    <summary>Try it</summary>',
+                f'{indent}    <div class="demo-body"></div>',
+                f'{indent}  </details>']
     out.append(f'{indent}</div>')
     return '\n'.join(out)
 
 
 # ── the two layouts ──────────────────────────────────────────────────────────
 
-def entry_html(p, indent, summary=True, anchor=True):
+def entry_html(p, indent, summary=True, anchor=True, demo=True):
     """One <li><article class="entry"> row: figure left, text right.
 
     publications.html and the homepage both use it, so a paper looks the same
-    on both; the homepage passes summary=False to stay short, and anchor=False
-    because the ids belong to publications.html.
+    on both; the homepage passes summary=False to stay short, anchor=False
+    because the ids belong to publications.html, and demo=False because the
+    demos live on publications.html only.
     """
     i = indent
     # no figure: the designed single-column layout, not a body squeezed into
@@ -181,7 +192,7 @@ def entry_html(p, indent, summary=True, anchor=True):
     para(out, b, 'p class="entry-venue"', venue_html(p), COLS['venue'])
     if summary and p.get('summary'):
         para(out, b, 'p class="entry-summary"', p['summary'], COLS['summary'])
-    links = links_html(p, b, 'entry-links')
+    links = links_html(p, b, 'entry-links', demo)
     if links:
         out.append(links)
     out += [f'{i}    </div>', f'{i}  </article>', f'{i}</li>']
@@ -210,7 +221,7 @@ def render_selected(papers, selected_order):
     chosen = [by_id[pid] for pid in selected_order]
     out = ['  <ul class="entry-list entry-list--compact">']
     for p in chosen:
-        out += entry_html(p, '    ', summary=False, anchor=False)
+        out += entry_html(p, '    ', summary=False, anchor=False, demo=False)
     out += ['', '  </ul>']
     if any(shares_first(p) for p in chosen):
         # the page-level legend lives on publications.html, so the homepage

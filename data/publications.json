@@ -71,7 +71,8 @@
         }
       ],
       "bibtex": "@misc{wang2026queryconditionedevidentialkeyframesampling,\n  title         = {Query-Conditioned Evidential Keyframe Sampling for MLLM-Based Long-Form Video Understanding},\n  author        = {Yiheng Wang and Lichen Zhu and Yueqian Lin and Yudong Liu and Jingyang Zhang and Hai Li and Yiran Chen},\n  year          = {2026},\n  eprint        = {2604.01002},\n  archivePrefix = {arXiv},\n  primaryClass  = {cs.CV},\n  url           = {https://arxiv.org/abs/2604.01002}\n}",
-      "selected": true
+      "selected": true,
+      "demo": true
     },
     {
       "id": "memory-compression",
@@ -126,7 +127,8 @@
         }
       ],
       "bibtex": "@misc{zhu2026assistantrememberallergypersonal,\n  title         = {Will My Assistant Remember My Allergy? What Personal LLM Assistants Forget When Conversation Memory Is Compressed},\n  author        = {Lichen Zhu and Yueqian Lin and Yiheng Wang and Yudong Liu and Hai Li and Yiran Chen},\n  year          = {2026},\n  eprint        = {2609.05767},\n  archivePrefix = {arXiv},\n  primaryClass  = {cs.HC},\n  doi           = {10.1145/3842436.3843817},\n  url           = {https://arxiv.org/abs/2609.05767}\n}",
-      "selected": true
+      "selected": true,
+      "demo": true
     },
     {
       "id": "absent-answer",
@@ -181,7 +183,8 @@
         }
       ],
       "bibtex": "@misc{wang2026answercorrectdiagnosingabsent,\n  title         = {When No Answer Is Correct: Diagnosing Absent Answer Detection for MLLMs in Video Understanding},\n  author        = {Yiheng Wang and Yueqian Lin and Lichen Zhu and Yudong Liu and Hai Li and Yiran Chen},\n  year          = {2026},\n  eprint        = {2606.08239},\n  archivePrefix = {arXiv},\n  primaryClass  = {cs.AI},\n  url           = {https://arxiv.org/abs/2606.08239}\n}",
-      "selected": true
+      "selected": true,
+      "demo": true
     },
     {
       "id": "semantic-unit-aggregation",
@@ -272,7 +275,8 @@
         }
       ],
       "bibtex": "@misc{zhu2026stablescoresunstableanswers,\n  title         = {Stable Scores, Unstable Answers: Frame Phase and Option Order in Video Multiple-Choice Evaluation},\n  author        = {Lichen Zhu and Yiheng Wang and Yueqian Lin and Hai Li and Yiran Chen},\n  year          = {2026},\n  eprint        = {2610.08649},\n  archivePrefix = {arXiv},\n  primaryClass  = {cs.CV},\n  url           = {https://arxiv.org/abs/2610.08649}\n}",
-      "selected": true
+      "selected": true,
+      "demo": true
     },
     {
       "id": "focusgate",
@@ -370,7 +374,8 @@
         }
       ],
       "bibtex": "@misc{zhu2026coupledlateturntakingfullduplex,\n  title         = {Coupled but Late: Turn-Taking Between Full-Duplex Speech Models in Unscripted Dialogue},\n  author        = {Lichen Zhu and Yueqian Lin and Yiheng Wang and Hai Li and Yiran Chen},\n  year          = {2026},\n  eprint        = {2610.08683},\n  archivePrefix = {arXiv},\n  primaryClass  = {cs.AI},\n  url           = {https://arxiv.org/abs/2610.08683}\n}",
-      "selected": false
+      "selected": false,
+      "demo": true
     },
     {
       "id": "stylevar",
