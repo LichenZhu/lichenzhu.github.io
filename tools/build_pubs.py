@@ -186,7 +186,7 @@ def render_entries(papers):
 def render_selected(papers, selected_order):
     by_id = {p['id']: p for p in papers}
     chosen = [by_id[pid] for pid in selected_order]
-    out = ['  <ul class="entry-list">']
+    out = ['  <ul class="entry-list entry-list--compact">']
     for p in chosen:
         out += entry_html(p, '    ', summary=False, anchor=False)
     out += ['', '  </ul>']

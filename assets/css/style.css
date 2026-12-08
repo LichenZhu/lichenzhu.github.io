@@ -445,6 +445,7 @@ html { scrollbar-color: var(--rule-2) transparent; scrollbar-width: thin; }
    80px and 32px, and the first screen ran out halfway down the news. */
 .section { padding: 1.75rem 0; }
 .section:first-child { padding-top: 0; }
+.section:last-child { padding-bottom: 0; }
 
 /* 5. Header / navigation ------------------------------------------------- */
 
@@ -872,6 +873,20 @@ html { scrollbar-color: var(--rule-2) transparent; scrollbar-width: thin; }
 }
 .entry-list > li:first-child .entry { padding-top: .4rem; }
 @media (hover: hover) { .entry:hover { background: var(--bg-1); } }
+
+/* The homepage's selected list: the same rows, set tighter, because there
+   they sit under About and News on a page that is meant to stay short. */
+.entry-list--compact .entry {
+  grid-template-columns: 184px minmax(0, 1fr);
+  gap: 1.4rem;
+  padding: 1rem;
+}
+.entry-list--compact .badges { margin-bottom: .5rem; }
+.entry-list--compact .entry-title { margin-bottom: .3rem; }
+.entry-list--compact .entry-authors { margin-bottom: .15rem; }
+.entry-list--compact .entry-venue { margin-bottom: .5rem; }
+.entry-list--compact .entry-links a,
+.entry-list--compact .bibtex > summary { padding: .18rem .58rem; }
 
 .entry--notease { grid-template-columns: minmax(0, 1fr); }
 .entry--notease .entry-body { max-width: 52rem; }
@@ -1512,6 +1527,7 @@ img.fig-mark { padding: 17% 34%; }
   .page-title, .error-title { font-size: 1.9rem; }
 
   .entry { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 1.5rem .75rem; margin: 0 -.75rem; }
+  .entry-list--compact .entry { grid-template-columns: minmax(0, 1fr); gap: .8rem; padding: 1.1rem .75rem; }
   .entry-figure img { aspect-ratio: 16 / 9; }
 
   .news-list > li { grid-template-columns: minmax(0, 1fr); gap: .1rem; padding: .45rem 0; }

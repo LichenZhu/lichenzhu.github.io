@@ -126,6 +126,7 @@ opens with one. Don't add it back.
 1.25rem); news items are 0.4rem apart at `--lh-normal`. It used to be 80px and
 32px, and at 1440×900 the first screen ran out halfway down the news. Now it
 holds About, all six news items and the Selected Publications heading. The
+last section has no bottom padding, so the page ends on the list, not on air. The
 layout's top padding (2.75rem) is shared by every page and is also the
 sidebar's sticky offset, so the rail starts and stays in exactly one place.
 
@@ -438,8 +439,11 @@ contain a boxed `TO ADD A ...` note with the exact block to copy.
 
 The homepage lists its four papers exactly as `publications.html` does: one
 `.entry` row each, figure left and text right (badges, title, authors, full
-venue, Paper / BibTeX), stacked figure-on-top under 720px. The only difference
-is that the homepage leaves out the summary. Both come from the same function
+venue, Paper / BibTeX), stacked figure-on-top under 720px. The differences:
+the homepage leaves out the summary, and its list carries
+`.entry-list--compact`, which narrows the figure to 184px and tightens the
+padding and the gaps between lines, so the four rows take about 790px instead
+of 910px. Both come from the same function
 in `tools/build_pubs.py`, so a paper cannot look different on the two pages.
 
 This replaced a 2-up grid of cards that opened a dialog on click; the owner
